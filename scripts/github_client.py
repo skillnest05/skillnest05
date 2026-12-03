@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.parse
@@ -56,6 +57,7 @@ def _request_json(
         payload = json.loads(raw)
     except (
         urllib.error.URLError,
+        http.client.HTTPException,
         TimeoutError,
         OSError,
         ValueError,

@@ -48,12 +48,16 @@ def test_sync_profile_workflow_contract():
     assert ".github/workflows/sync-profile.yml" in text
 
     assert re.search(r"permissions:\s*\n\s+contents:\s*write", text)
+    assert "concurrency:" in text
+    assert "group: leaderboard-sync" in text
+    assert "cancel-in-progress: false" in text
     assert "GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}" in text
     assert "PYTHONPATH: ." in text or 'PYTHONPATH: "."' in text
     assert "python scripts/generate_svgs.py --mode all" in text
     assert "assets/*.svg" in text
     assert "data/contributions_cache.json" in text
     assert "README.md" in text
+    assert "git pull --rebase" in text
     assert "[skip ci]" in text
 
 
@@ -83,6 +87,10 @@ def test_update_leaderboard_workflow_contract_and_injection_safety():
 
     assert "PYTHONPATH: ." in text or 'PYTHONPATH: "."' in text
     assert "python scripts/leaderboard.py" in text
+    assert '--handle="$HANDLE"' in text
+    assert '--score="$SCORE"' in text
+    assert '--max-combo="$MAX_COMBO"' in text
+    assert '--submitted-at="$SUBMITTED_AT"' in text
     assert "python scripts/generate_svgs.py --mode leaderboard" in text
     assert "data/leaderboard.json" in text
     assert "assets/arcade-cabinet.svg" in text

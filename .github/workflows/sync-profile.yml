@@ -12,6 +12,10 @@ on:
       - "data/projects.json"
       - ".github/workflows/sync-profile.yml"
 
+concurrency:
+  group: leaderboard-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

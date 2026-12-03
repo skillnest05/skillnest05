@@ -114,3 +114,48 @@ def test_load_save_and_cli_main_roundtrip(tmp_path):
     assert [e["handle"] for e in after_creator["entries"]] == ["skillnest05", "_new_player"]
     assert after_creator["entries"][0]["score"] == 3000
     assert "isCreatorBenchmark" not in after_creator["entries"][0]
+
+
+def test_cli_main_accepts_dash_prefixed_handles_via_equals_syntax(tmp_path):
+    board_path = tmp_path / "leaderboard.json"
+    initial = {
+        "updatedAt": "2026-12-03T00:00:00Z",
+        "entries": [
+            {
+                "handle": "skillnest05",
+                "score": 1500,
+                "maxCombo": 3,
+                "achievedAt": "2026-12-03T00:00:00Z",
+                "isCreatorBenchmark": True,
+            }
+        ],
+    }
+    save_leaderboard(board_path, initial)
+
+    assert (
+        main(
+            [
+                "--handle=-dash",
+                "--score=1800",
+                "--max-combo=4",
+                "--submitted-at=2026-12-03T06:00:00Z",
+                f"--file={board_path}",
+            ]
+        )
+        == 0
+    )
+    assert (
+        main(
+            [
+                "--handle=--help",
+                "--score=2200",
+                "--max-combo=5",
+                "--submitted-at=2026-12-03T07:00:00Z",
+                f"--file={board_path}",
+            ]
+        )
+        == 0
+    )
+
+    updated = load_leaderboard(board_path)
+    assert [e["handle"] for e in updated["entries"]] == ["--help", "-dash", "skillnest05"]

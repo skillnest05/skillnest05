@@ -1,3 +1,4 @@
+import http.client
 import io
 import json
 import re
@@ -293,4 +294,22 @@ def test_github_client_handles_malformed_json_and_graphql_errors(monkeypatch):
     )
     assert fetch_contribution_bars("skillnest05", "tok") is None
     assert fetch_contribution_bars("skillnest05", None) is None
+
+
+def test_github_client_handles_http_incomplete_read(tmp_path: Path, monkeypatch):
+    _copy_repo_inputs(tmp_path)
+
+    def incomplete_urlopen(*args, **kwargs):
+        raise http.client.IncompleteRead(b'{"partial": ')
+
+    monkeypatch.setattr(urllib.request, "urlopen", incomplete_urlopen)
+    monkeypatch.setenv("GITHUB_TOKEN", "ghp_simulated_token")
+
+    assert fetch_project_stats("skillnest05", "ApiX", "ghp_simulated_token") is None
+    assert fetch_contribution_bars("skillnest05", "ghp_simulated_token") is None
+
+    written = generate_all(tmp_path, mode="all", offline=False, ts=1796284999)
+    assert len(written) == 14
+    for svg_path in written:
+        ET.fromstring(svg_path.read_text(encoding="utf-8"))
 

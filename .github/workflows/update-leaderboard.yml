@@ -31,9 +31,9 @@ jobs:
           MAX_COMBO: ${{ github.event.client_payload.maxCombo }}
           SUBMITTED_AT: ${{ github.event.client_payload.submittedAt }}
         run: |
-          ARGS=(--handle "$HANDLE" --score "$SCORE" --max-combo "$MAX_COMBO")
+          ARGS=(--handle="$HANDLE" --score="$SCORE" --max-combo="$MAX_COMBO")
           if [ -n "$SUBMITTED_AT" ]; then
-            ARGS+=(--submitted-at "$SUBMITTED_AT")
+            ARGS+=(--submitted-at="$SUBMITTED_AT")
           fi
           python scripts/leaderboard.py "${ARGS[@]}"
           python scripts/generate_svgs.py --mode leaderboard
