@@ -51,6 +51,7 @@ def test_sync_profile_workflow_contract():
     assert "concurrency:" in text
     assert "group: leaderboard-sync" in text
     assert "cancel-in-progress: false" in text
+    assert "ref: main" in text
     assert "GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}" in text
     assert "PYTHONPATH: ." in text or 'PYTHONPATH: "."' in text
     assert "python scripts/generate_svgs.py --mode all" in text
@@ -70,6 +71,7 @@ def test_update_leaderboard_workflow_contract_and_injection_safety():
     assert "concurrency:" in text
     assert "group: leaderboard-sync" in text
     assert "cancel-in-progress: false" in text
+    assert "ref: main" in text
     assert re.search(r"permissions:\s*\n\s+contents:\s*write", text)
 
     # Extract payload via env: and never interpolate client_payload directly inside run:
