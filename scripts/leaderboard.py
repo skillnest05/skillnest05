@@ -9,11 +9,11 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-HANDLE_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{1,23}$")
+HANDLE_PATTERN = re.compile(r"^[a-zA-Z0-9_-]{2,20}$")
 MAX_ENTRIES = 10
 MIN_SCORE = 1
 MAX_SCORE = 500_000
-MIN_COMBO = 0
+MIN_COMBO = 1
 MAX_COMBO = 50
 
 
@@ -26,7 +26,7 @@ def validate_and_normalize_handle(raw: str) -> str:
         candidate = candidate[1:]
     if not HANDLE_PATTERN.fullmatch(candidate):
         raise ValueError(
-            "Handle must be 2-24 characters of letters, digits, '_' or '-', starting with alphanumeric."
+            "Handle must be 2-20 characters of letters, digits, '_' or '-'."
         )
     return candidate
 
@@ -117,7 +117,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Update the skillnest05 arcade leaderboard JSON.")
     parser.add_argument("--handle", required=True, help="Player GitHub handle (leading @ optional).")
     parser.add_argument("--score", required=True, type=int, help="Submitted run score (1-500000).")
-    parser.add_argument("--max-combo", required=True, type=int, help="Maximum combo achieved (0-50).")
+    parser.add_argument("--max-combo", required=True, type=int, help="Maximum combo achieved (1-50).")
     parser.add_argument(
         "--submitted-at",
         default=None,
