@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Commit Runner Hall of Fame Leaderboard Cabinet">
+  <title>Commit Runner Hall of Fame Leaderboard Cabinet</title>
+  <defs>
+    <linearGradient id="cabinet-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090414" />
+      <stop offset="60%" stop-color="#140928" />
+      <stop offset="100%" stop-color="#0d051d" />
+    </linearGradient>
+    <linearGradient id="play-btn-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <style>
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+    @keyframes ctaPulse {
+      0%, 100% { opacity: 0.94; }
+      50% { opacity: 1; }
+    }
+    @keyframes crtBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    @keyframes miniHop {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(28px, -16px); }
+    }
+    .play-cta { animation: ctaPulse 2s ease-in-out infinite; }
+    .crt-led { animation: crtBlink 1.8s ease-in-out infinite; }
+    .mini-runner { animation: miniHop 2.8s ease-in-out infinite; }
+  </style>
+  <rect x="2" y="2" width="1196" height="356" rx="16" fill="url(#cabinet-bg)" stroke="#ec4899" stroke-width="2" />
+
+  <!-- Arcade Marquee Header -->
+  <rect x="20" y="16" width="1160" height="48" rx="10" fill="#0e0620" stroke="#2d1759" stroke-width="1.4" />
+  <circle class="crt-led" cx="42" cy="40" r="5.5" fill="#f59e0b" />
+  <text x="58" y="37" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="800" letter-spacing="1.2">COMMIT RUNNER // HALL OF FAME</text>
+  <text x="58" y="53" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">TOP 5 VERIFIED RUNS · PERSONAL BEST PER HANDLE · SYNCED VIA GITHUB ACTIONS</text>
+
+  <text x="1162" y="36" text-anchor="end" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">TARGET TO BEAT: @skillnest05 (1,500 PTS)</text>
+  <text x="1162" y="52" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">UPDATED: 2026-12-03</text>
+
+  <!-- Left: Top-5 Leaderboard Rows -->
+  <g><rect x="30" y="84" width="788" height="40" rx="8" fill="#190b33" stroke="#f59e0b" stroke-width="1.4" /><rect x="40" y="92" width="44" height="24" rx="5" fill="#090414" stroke="#f59e0b" stroke-width="1.2" /><text x="62" y="108" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#01</text><text x="98" y="109" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700">@skillnest05</text><rect x="372" y="93" width="154" height="22" rx="5" fill="#090414" stroke="#ec4899" stroke-width="1.2" /><text x="449" y="108" text-anchor="middle" fill="#ec4899" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700">CREATOR BENCHMARK</text><rect x="542" y="93" width="92" height="22" rx="5" fill="#090414" stroke="#22d3ee" stroke-width="1" /><text x="588" y="108" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">x3 COMBO</text><text x="800" y="109" text-anchor="end" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="800">1,500 PTS</text></g><g><rect x="30" y="132" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="140" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="156" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#02</text><text x="98" y="157" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="157" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g><g><rect x="30" y="180" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="188" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#03</text><text x="98" y="205" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="205" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g><g><rect x="30" y="228" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="236" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="252" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#04</text><text x="98" y="253" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="253" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g><g><rect x="30" y="276" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="284" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#05</text><text x="98" y="301" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="301" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g>
+
+  <!-- Right: Playable Arcade Console -->
+  <rect x="838" y="84" width="334" height="232" rx="12" fill="#0e0620" stroke="#a855f7" stroke-width="1.6" />
+
+  <!-- Mini CRT Game Preview -->
+  <rect x="854" y="98" width="302" height="118" rx="8" fill="#090414" stroke="#22d3ee" stroke-width="1.2" />
+  <text x="868" y="118" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">ARCADE CRT // 60FPS CANVAS</text>
+  <line x1="862" y1="192" x2="1148" y2="192" stroke="#ec4899" stroke-width="2" />
+  <polygon points="1038,192 1048,172 1058,192" fill="#ec4899" />
+  <polygon points="1096,154 1104,162 1096,170 1088,162" fill="#10b981" stroke="#22d3ee" stroke-width="1" />
+  <g class="mini-runner" transform="translate(918, 160)"><rect x="-14" y="10" width="12" height="4" rx="1" fill="#ec4899" opacity="0.78" /><rect x="-22" y="15" width="10" height="3" rx="1" fill="#22d3ee" opacity="0.65" /><rect x="2" y="0" width="14" height="11" rx="2" fill="#f59e0b" /><rect x="9" y="3" width="7" height="4" rx="1" fill="#22d3ee" /><rect x="0" y="11" width="16" height="12" rx="2" fill="#ec4899" /><rect x="4" y="13" width="8" height="6" rx="1" fill="#a855f7" /><rect x="2" y="23" width="5" height="7" rx="1" fill="#22d3ee" /><rect x="10" y="23" width="5" height="7" rx="1" fill="#f59e0b" /></g>
+  <text x="868" y="208" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5">DODGE MERGE CONFLICTS · GRAB POWER-UPS</text>
+
+  <!-- Primary Play CTA Button -->
+  <g class="play-cta">
+    <rect x="854" y="228" width="302" height="46" rx="9" fill="url(#play-btn-grad)" stroke="#f8fafc" stroke-width="1.2" />
+    <text x="1005" y="256" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800">▶ PLAY NOW // 60FPS ON VERCEL ↗</text>
+  </g>
+
+  <text x="1005" y="294" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">ZERO LOGIN · SPACE / ↑ JUMP · ↓ SLIDE</text>
+  <text x="1005" y="308" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10">skillnest-arcade.vercel.app</text>
+
+  <text x="32" y="340" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">PLAY IN BROWSER → ENTER @GITHUB HANDLE ON GAME OVER → SCORE SYNCS AUTOMATICALLY TO THIS README</text>
+  <g stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="square" opacity="0.88"><path d="M 10 22 L 10 10 L 22 10" /><path d="M 1178 10 L 1190 10 L 1190 22" /><path d="M 10 338 L 10 350 L 22 350" /><path d="M 1178 350 L 1190 350 L 1190 338" /></g>
+</svg>
