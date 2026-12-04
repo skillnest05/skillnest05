@@ -30,7 +30,7 @@
 
   <!-- Top Telemetry Header -->
   <text x="36" y="34" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="0.8">COMMIT HORIZON · CONTRIBUTION SKYLINE</text>
-  <text x="36" y="54" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12">@skillnest05 · WINDOW TOTAL: 58 CONTRIBUTIONS · PEAK BAR: 38</text>
+  <text x="36" y="54" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12">@skillnest05 · WINDOW TOTAL: 59 CONTRIBUTIONS · PEAK BAR: 39</text>
 
   <!-- Primary Signal-Orange CTA Button -->
   <rect x="938" y="18" width="226" height="34" rx="5" fill="#ff5500" />
