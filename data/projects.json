@@ -8,7 +8,7 @@
       "title": "APIx",
       "subtitle": "Real-Time Airfare Price Index (MoSPI)",
       "stage": "01",
-      "accent": "#a855f7",
+      "accent": "#39d353",
       "liveUrl": "https://apix-40wb.onrender.com",
       "stackLabel": "PYTHON · RENDER"
     },
@@ -18,7 +18,7 @@
       "title": "EssayAI",
       "subtitle": "Semantic Essay & Plagiarism Evaluator",
       "stage": "02",
-      "accent": "#ec4899",
+      "accent": "#58a6ff",
       "liveUrl": "https://hackjklu5-0.vercel.app",
       "stackLabel": "NLP · FASTAPI"
     },
@@ -28,7 +28,7 @@
       "title": "MahaSetu",
       "subtitle": "Maharashtra IndEA 2.0 Gov Middleware",
       "stage": "03",
-      "accent": "#22d3ee",
+      "accent": "#ff5500",
       "liveUrl": "https://mahasetu-bkvu.onrender.com",
       "stackLabel": "TYPESCRIPT · SIH"
     },
@@ -38,7 +38,7 @@
       "title": "NexusDesk",
       "subtitle": "Full-Stack Helpdesk & Ticketing System",
       "stage": "04",
-      "accent": "#f59e0b",
+      "accent": "#e5a00d",
       "liveUrl": "https://nexusdesk-production-a035f5e0.up.railway.app",
       "stackLabel": "PHP · MYSQL"
     }

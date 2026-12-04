@@ -1,4 +1,4 @@
-"""Orchestrator for Cyber-Arcade Synthgrid SVG generation and README cache-busting."""
+"""Orchestrator for Obsidian Telemetry SVG generation and README cache-busting."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from pathlib import Path
 
 from scripts.github_client import fetch_contribution_bars, fetch_project_stats
 from scripts.svg_builders import (
-    CYAN,
-    MAGENTA,
-    VIOLET,
+    COMMIT_BRIGHT,
+    ICE,
+    SIGNAL,
     build_arcade_cabinet_svg,
     build_commit_horizon_svg,
     build_footer_pill_svg,
@@ -166,27 +166,27 @@ def generate_all(
                     "footer-portfolio.svg",
                     build_footer_pill_svg(
                         "portfolio",
-                        "PORTFOLIO // VERCEL",
+                        "PORTFOLIO · VERCEL",
                         "skillnest-beige.vercel.app ↗",
-                        CYAN,
+                        COMMIT_BRIGHT,
                     ),
                 ),
                 (
                     "footer-linkedin.svg",
                     build_footer_pill_svg(
                         "linkedin",
-                        "LINKEDIN // CONNECT",
+                        "LINKEDIN · CONNECT",
                         "in/dheeraj-tolani ↗",
-                        VIOLET,
+                        ICE,
                     ),
                 ),
                 (
                     "footer-email.svg",
                     build_footer_pill_svg(
                         "email",
-                        "DIRECT // COLLAB",
+                        "DIRECT · COLLAB",
                         "skillnest05@gmail.com ↗",
-                        MAGENTA,
+                        SIGNAL,
                     ),
                 ),
             ]
@@ -212,7 +212,7 @@ def generate_all(
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Generate Cyber-Arcade Synthgrid SVGs and cache-bust README.md."
+        description="Generate Obsidian Telemetry SVGs and cache-bust README.md."
     )
     parser.add_argument(
         "--mode",

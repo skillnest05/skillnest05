@@ -1,4 +1,4 @@
-"""Cyber-Arcade Synthgrid SVG builders (pure Python stdlib, GitHub-safe)."""
+"""Obsidian Telemetry SVG builders (pure Python stdlib, GitHub-safe)."""
 
 from __future__ import annotations
 
@@ -6,21 +6,33 @@ import html
 import re
 import urllib.parse
 
-BG_CANVAS = "#090414"
-BG_SURFACE = "#140928"
-BG_PANEL = "#0e0620"
-BORDER_GRID = "#2d1759"
-VIOLET = "#a855f7"
-MAGENTA = "#ec4899"
-AMBER = "#f59e0b"
-CYAN = "#22d3ee"
-GREEN = "#10b981"
-TEXT_PRIMARY = "#f8fafc"
-TEXT_SECONDARY = "#cbd5e1"
-TEXT_MUTED = "#94a3b8"
+BG_CANVAS = "#0a0c0f"
+BG_SURFACE = "#111419"
+BG_ELEVATED = "#171b22"
+BG_WELL = "#07080a"
+BORDER_SUBTLE = "#21262d"
+BORDER_STRONG = "#30363d"
 
-FONT_SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
+SIGNAL = "#ff5500"
+COMMIT = "#2ea043"
+COMMIT_BRIGHT = "#39d353"
+COMMIT_DEEP = "#0e4429"
+AMBER = "#e5a00d"
+ICE = "#58a6ff"
+DANGER = "#f85149"
+
+TEXT_PRIMARY = "#f0f3f6"
+TEXT_SECONDARY = "#8b949e"
+TEXT_MUTED = "#656d76"
+
+FONT_SANS = (
+    "'Instrument Sans', 'Bricolage Grotesque', system-ui, -apple-system, "
+    "'Segoe UI', Helvetica, Arial, sans-serif"
+)
+FONT_MONO = (
+    "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, "
+    "Consolas, 'Liberation Mono', monospace"
+)
 
 _HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -42,7 +54,7 @@ def _truncate(value: object, max_len: int) -> str:
     return text[: max_len - 3] + "..."
 
 
-def _safe_hex(color: object, fallback: str = VIOLET) -> str:
+def _safe_hex(color: object, fallback: str = SIGNAL) -> str:
     candidate = str(color or "").strip()
     if _HEX_COLOR_RE.fullmatch(candidate):
         return candidate
@@ -68,20 +80,9 @@ def _extract_host(url: object) -> str:
     return raw
 
 
-def _corner_reticles(x: int, y: int, w: int, h: int, color: str, size: int = 12) -> str:
-    x2 = x + w
-    y2 = y + h
-    return (
-        f'<g stroke="{color}" stroke-width="2" fill="none" stroke-linecap="square" opacity="0.88">'
-        f'<path d="M {x} {y + size} L {x} {y} L {x + size} {y}" />'
-        f'<path d="M {x2 - size} {y} L {x2} {y} L {x2} {y + size}" />'
-        f'<path d="M {x} {y2 - size} L {x} {y2} L {x + size} {y2}" />'
-        f'<path d="M {x2 - size} {y2} L {x2} {y2} L {x2} {y2 - size}" />'
-        f"</g>"
-    )
-
-
-def _wrap_svg(width: int, height: int, title: str, css: str, defs: str, body: str) -> str:
+def _wrap_svg(
+    width: int, height: int, title: str, css: str, defs: str, body: str
+) -> str:
     safe_title = _esc(title)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
@@ -94,19 +95,33 @@ def _wrap_svg(width: int, height: int, title: str, css: str, defs: str, body: st
     )
 
 
-def _pixel_runner_group(x: int, y: int, cls: str = "") -> str:
-    class_attr = f' class="{cls}"' if cls else ""
+def _commit_matrix_emblem(x: int, y: int) -> str:
+    """2x2 hardware emblem matching Commit Runner's UI header."""
     return (
-        f'<g{class_attr} transform="translate({x}, {y})">'
-        f'<rect x="-14" y="10" width="12" height="4" rx="1" fill="{MAGENTA}" opacity="0.78" />'
-        f'<rect x="-22" y="15" width="10" height="3" rx="1" fill="{CYAN}" opacity="0.65" />'
-        f'<rect x="2" y="0" width="14" height="11" rx="2" fill="{AMBER}" />'
-        f'<rect x="9" y="3" width="7" height="4" rx="1" fill="{CYAN}" />'
-        f'<rect x="0" y="11" width="16" height="12" rx="2" fill="{MAGENTA}" />'
-        f'<rect x="4" y="13" width="8" height="6" rx="1" fill="{VIOLET}" />'
-        f'<rect x="2" y="23" width="5" height="7" rx="1" fill="{CYAN}" />'
-        f'<rect x="10" y="23" width="5" height="7" rx="1" fill="{AMBER}" />'
+        f'<g transform="translate({x}, {y})">'
+        f'<rect x="0" y="0" width="24" height="24" rx="4" fill="{BG_SURFACE}" stroke="{BORDER_STRONG}" stroke-width="1" />'
+        f'<rect x="4" y="4" width="7" height="7" rx="1" fill="{COMMIT}" />'
+        f'<rect x="13" y="4" width="7" height="7" rx="1" fill="{COMMIT_BRIGHT}" />'
+        f'<rect x="4" y="13" width="7" height="7" rx="1" fill="{BORDER_STRONG}" />'
+        f'<rect x="13" y="13" width="7" height="7" rx="1" fill="{SIGNAL}" />'
         f"</g>"
+    )
+
+
+def _obsidian_runner_group(x: int, y: int, cls: str = "") -> str:
+    """High-contrast white + signal-orange developer courier matching the web canvas."""
+    inner_open = f'<g class="{cls}">' if cls else "<g>"
+    return (
+        f'<g transform="translate({x}, {y})">{inner_open}'
+        f'<rect x="-15" y="10" width="11" height="2.5" fill="{SIGNAL}" opacity="0.78" />'
+        f'<rect x="-22" y="15" width="14" height="2" fill="{TEXT_PRIMARY}" opacity="0.38" />'
+        f'<rect x="3" y="0" width="14" height="11" rx="2.5" fill="{TEXT_PRIMARY}" />'
+        f'<rect x="10" y="3" width="7" height="3.5" rx="1" fill="{SIGNAL}" />'
+        f'<rect x="1" y="11.5" width="16" height="12.5" rx="2" fill="{TEXT_PRIMARY}" />'
+        f'<rect x="4.5" y="14" width="9" height="6" rx="1" fill="{SIGNAL}" />'
+        f'<rect x="3" y="24" width="4.5" height="7.5" rx="1" fill="{TEXT_PRIMARY}" />'
+        f'<rect x="10.5" y="24" width="4.5" height="7.5" rx="1" fill="{TEXT_SECONDARY}" />'
+        f"</g></g>"
     )
 
 
@@ -115,162 +130,103 @@ def build_hero_banner_svg(
     project_count: int = 4,
     arcade_url: str = "https://skillnest-arcade.vercel.app",
 ) -> str:
-    """Build the 1200x320 Cyber-Arcade Synthgrid hero banner SVG."""
+    """Build the 1200x300 Obsidian Telemetry hero banner SVG."""
     safe_owner = _esc(_truncate(owner, 24))
     safe_arcade_host = _esc(_truncate(_extract_host(arcade_url), 32))
     safe_count = max(0, _safe_int(project_count, 4))
 
-    defs = f"""    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090414" />
-      <stop offset="55%" stop-color="#15082d" />
-      <stop offset="100%" stop-color="#0b0519" />
-    </linearGradient>
-    <linearGradient id="synth-sun" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{AMBER}" />
-      <stop offset="52%" stop-color="{MAGENTA}" />
-      <stop offset="100%" stop-color="{VIOLET}" />
-    </linearGradient>
-    <linearGradient id="hero-accent-line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{CYAN}" />
-      <stop offset="50%" stop-color="{MAGENTA}" />
-      <stop offset="100%" stop-color="{AMBER}" />
-    </linearGradient>
-    <pattern id="hero-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.16" />
+    defs = f"""    <pattern id="hero-dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="{TEXT_SECONDARY}" fill-opacity="0.14" />
     </pattern>
-    <clipPath id="sun-clip">
-      <circle cx="980" cy="166" r="82" />
-    </clipPath>"""
+    <linearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{BG_CANVAS}" stop-opacity="0" />
+      <stop offset="100%" stop-color="{BG_CANVAS}" stop-opacity="0.92" />
+    </linearGradient>"""
 
-    css = """    @keyframes ledPulse {
+    css = """    @keyframes statusPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.48; }
+      50% { opacity: 0.45; }
     }
-    @keyframes sunGlow {
-      0%, 100% { opacity: 0.88; }
-      50% { opacity: 1; }
-    }
-    @keyframes eqBar {
-      0%, 100% { transform: scaleY(0.58); }
+    @keyframes telemetryBar {
+      0%, 100% { transform: scaleY(0.65); }
       50% { transform: scaleY(1); }
     }
-    @keyframes scanSweep {
-      0% { transform: translateY(0px); opacity: 0.08; }
-      50% { transform: translateY(250px); opacity: 0.16; }
-      100% { transform: translateY(0px); opacity: 0.08; }
-    }
-    .led { animation: ledPulse 2.2s ease-in-out infinite; }
-    .sun-disc { animation: sunGlow 4s ease-in-out infinite; }
-    .scan-beam { animation: scanSweep 7s linear infinite; }
-    .eq { transform-box: fill-box; transform-origin: bottom; }
-    .eq1 { animation: eqBar 1.1s ease-in-out infinite; }
-    .eq2 { animation: eqBar 1.4s ease-in-out 0.2s infinite; }
-    .eq3 { animation: eqBar 0.95s ease-in-out 0.4s infinite; }
-    .eq4 { animation: eqBar 1.3s ease-in-out 0.1s infinite; }
-    .eq5 { animation: eqBar 1.05s ease-in-out 0.3s infinite; }
-    .eq6 { animation: eqBar 1.5s ease-in-out 0.5s infinite; }"""
+    .status-dot { animation: statusPulse 2.4s ease-in-out infinite; }
+    .tbar { transform-box: fill-box; transform-origin: bottom; }
+    .tb1 { animation: telemetryBar 1.4s ease-in-out infinite; }
+    .tb2 { animation: telemetryBar 1.8s ease-in-out 0.2s infinite; }
+    .tb3 { animation: telemetryBar 1.2s ease-in-out 0.4s infinite; }
+    .tb4 { animation: telemetryBar 1.6s ease-in-out 0.1s infinite; }"""
 
-    # Perspective synthgrid lines across bottom floor
-    grid_lines = []
-    for gx in range(-240, 1450, 90):
-        grid_lines.append(
-            f'<line x1="600" y1="210" x2="{gx}" y2="312" stroke="{VIOLET}" stroke-width="1" opacity="0.22" />'
-        )
-    for gy in (224, 240, 260, 284, 306):
-        grid_lines.append(
-            f'<line x1="12" y1="{gy}" x2="1188" y2="{gy}" stroke="{MAGENTA}" stroke-width="1" opacity="0.16" />'
-        )
+    stack_items = ["PYTHON", "TYPESCRIPT", "NEXT.JS", "FASTAPI", "PHP / MYSQL"]
+    stack_line = "  ·  ".join(stack_items)
 
-    # Synthwave sun slices
-    sun_slices = "".join(
-        f'<rect x="890" y="{y_pos}" width="180" height="{h_px}" fill="{BG_CANVAS}" />'
-        for y_pos, h_px in ((170, 4), (182, 5), (196, 6), (212, 8), (230, 10))
-    )
-
-    chips = [
-        ("PYTHON", AMBER, 44, 248, 86),
-        ("TYPESCRIPT", CYAN, 140, 248, 114),
-        ("NEXT.JS", VIOLET, 264, 248, 92),
-        ("FASTAPI", MAGENTA, 366, 248, 92),
-        ("PHP / MYSQL", GREEN, 468, 248, 118),
-    ]
-    chip_svg = "".join(
-        f'<g transform="translate({cx}, {cy})">'
-        f'<rect x="0" y="0" width="{cw}" height="28" rx="6" fill="{BG_PANEL}" stroke="{col}" stroke-width="1.2" opacity="0.95" />'
-        f'<circle cx="14" cy="14" r="3.5" fill="{col}" />'
-        f'<text x="24" y="18" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{lbl}</text>'
-        f"</g>"
-        for lbl, col, cx, cy, cw in chips
-    )
-
-    eq_bars = "".join(
-        f'<rect class="eq eq{(idx % 6) + 1}" x="{882 + idx * 18}" y="{218 - h}" width="11" height="{h}" rx="2" fill="{col}" opacity="0.92" />'
+    # Restrained miniature skyline bars inside right telemetry instrument card
+    mini_bars = "".join(
+        f'<rect class="tbar tb{(idx % 4) + 1}" x="{856 + idx * 24}" y="{218 - h}" '
+        f'width="14" height="{h}" rx="1.5" fill="{col}" />'
         for idx, (h, col) in enumerate(
             [
-                (28, CYAN),
-                (44, VIOLET),
-                (34, MAGENTA),
-                (52, AMBER),
-                (38, GREEN),
-                (48, CYAN),
-                (30, MAGENTA),
-                (42, VIOLET),
-                (56, AMBER),
-                (32, GREEN),
+                (18, COMMIT_DEEP),
+                (30, COMMIT),
+                (22, COMMIT_DEEP),
+                (38, COMMIT_BRIGHT),
+                (26, COMMIT),
+                (44, SIGNAL),
+                (32, COMMIT),
+                (20, COMMIT_DEEP),
+                (34, COMMIT_BRIGHT),
+                (24, COMMIT),
+                (28, BORDER_STRONG),
             ]
         )
     )
 
-    body = f"""  <rect x="2" y="2" width="1196" height="316" rx="16" fill="url(#hero-bg)" stroke="{BORDER_GRID}" stroke-width="2" />
-  <g>{"".join(grid_lines)}</g>
-  <g class="sun-disc" clip-path="url(#sun-clip)">
-    <circle cx="980" cy="166" r="82" fill="url(#synth-sun)" opacity="0.88" />
-    {sun_slices}
-  </g>
-  <rect x="12" y="12" width="1176" height="296" rx="12" fill="url(#hero-scanlines)" opacity="0.45" />
-  <rect class="scan-beam" x="14" y="22" width="1172" height="14" fill="url(#hero-accent-line)" opacity="0.08" />
+    body = f"""  <rect x="1" y="1" width="1198" height="298" rx="10" fill="{BG_CANVAS}" stroke="{BORDER_SUBTLE}" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="296" rx="9" fill="url(#hero-dot-grid)" />
+  <rect x="2" y="120" width="1196" height="178" rx="9" fill="url(#hero-fade)" />
 
-  <!-- Top OS Telemetry Chrome -->
-  <rect x="20" y="18" width="1160" height="36" rx="8" fill="{BG_PANEL}" stroke="{BORDER_GRID}" stroke-width="1" opacity="0.92" />
-  <circle class="led" cx="38" cy="36" r="5" fill="{GREEN}" />
-  <text x="52" y="40" fill="{CYAN}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.2">SKILLNEST OS // v2026.12</text>
-  <text x="262" y="40" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11.5">PLAYER 1: @{safe_owner} · JAIPUR, IN</text>
+  <!-- Top Instrument Header Bar -->
+  <line x1="1" y1="54" x2="1199" y2="54" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  {_commit_matrix_emblem(28, 15)}
+  <text x="64" y="32" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="13" font-weight="700">@{safe_owner}</text>
+  <text x="172" y="32" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="12">JAIPUR, IN · SYSTEMS &amp; AI ENGINEERING</text>
 
-  <g transform="translate(964, 23)">
-    <rect x="0" y="0" width="204" height="26" rx="6" fill="{BG_SURFACE}" stroke="{AMBER}" stroke-width="1.4" />
-    <circle class="led" cx="15" cy="13" r="3.5" fill="{AMBER}" />
-    <text x="27" y="17" fill="{AMBER}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">HIRE / COLLAB (EMAIL) ↗</text>
-  </g>
+  <rect x="944" y="14" width="228" height="28" rx="5" fill="{BG_SURFACE}" stroke="{BORDER_STRONG}" stroke-width="1" />
+  <circle class="status-dot" cx="960" cy="28" r="3.5" fill="{COMMIT_BRIGHT}" />
+  <text x="973" y="32" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">OPEN TO COLLAB · EMAIL ↗</text>
 
-  <!-- Primary Hero Typography -->
-  <rect x="44" y="74" width="388" height="24" rx="5" fill="{BG_SURFACE}" stroke="{VIOLET}" stroke-width="1" />
-  <text x="56" y="90" fill="{CYAN}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.3">FULL-STACK ENGINEER · AI &amp; SYSTEMS ARCHITECT</text>
+  <!-- Left Editorial Identity -->
+  <text x="44" y="96" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="12.5" font-weight="600" letter-spacing="1.4">FULL-STACK ENGINEER · AI &amp; SYSTEMS ARCHITECT</text>
+  <text x="44" y="156" fill="{TEXT_PRIMARY}" font-family="{FONT_SANS}" font-size="54" font-weight="800" letter-spacing="-0.8">Dheeraj Tolani</text>
 
-  <text x="44" y="152" fill="{TEXT_PRIMARY}" font-family="{FONT_SANS}" font-size="48" font-weight="800" letter-spacing="1.5">DHEERAJ TOLANI</text>
-  <rect x="44" y="164" width="416" height="4" rx="2" fill="url(#hero-accent-line)" />
+  <!-- Crisp minimal precision marker bar -->
+  <rect x="44" y="172" width="38" height="3" rx="1" fill="{SIGNAL}" />
+  <rect x="88" y="172" width="18" height="3" rx="1" fill="{COMMIT_BRIGHT}" />
 
-  <text x="44" y="196" fill="{TEXT_SECONDARY}" font-family="{FONT_SANS}" font-size="17" font-weight="500">Building real-time data pipelines, semantic AI evaluators &amp; gov-grade middleware.</text>
-  <text x="44" y="222" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="12.5">4 PRODUCTION STAGES · 60FPS PLAYABLE ARCADE ({safe_arcade_host})</text>
+  <text x="44" y="210" fill="{TEXT_SECONDARY}" font-family="{FONT_SANS}" font-size="18" font-weight="500">Building real-time data indices, semantic AI evaluators &amp; gov-grade middleware.</text>
 
-  {chip_svg}
+  <!-- Subtle Hairline Stack Strip -->
+  <rect x="44" y="236" width="590" height="34" rx="5" fill="{BG_SURFACE}" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  <text x="60" y="257" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="0.8">{stack_line}</text>
 
-  <!-- Right Telemetry Cabinet Module -->
-  <rect x="854" y="76" width="302" height="198" rx="12" fill="{BG_PANEL}" fill-opacity="0.86" stroke="{VIOLET}" stroke-width="1.5" />
-  <text x="874" y="100" fill="{MAGENTA}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1">SYNTH TELEMETRY // READY</text>
-  <text x="874" y="122" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="15" font-weight="700">{safe_count} FEATURED BUILDS</text>
-  <text x="874" y="142" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11">GITHUB + VERCEL + RENDER + RAILWAY</text>
-  <line x1="874" y1="154" x2="1136" y2="154" stroke="{BORDER_GRID}" stroke-width="1" />
-  {eq_bars}
-  <rect x="874" y="224" width="262" height="34" rx="6" fill="{BG_SURFACE}" stroke="{BORDER_GRID}" stroke-width="1" />
-  {_pixel_runner_group(904, 226)}
-  <text x="932" y="245" fill="{CYAN}" font-family="{FONT_MONO}" font-size="10.8" font-weight="700">SCROLL DOWN TO PLAY CABINET ↓</text>
+  <!-- Right Telemetry Instrument Module -->
+  <rect x="832" y="76" width="340" height="196" rx="8" fill="{BG_SURFACE}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
+  <text x="852" y="100" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO TELEMETRY</text>
+  <text x="852" y="124" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="17" font-weight="700">{safe_count} PRODUCTION SYSTEMS</text>
+  <text x="852" y="143" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11.5">GITHUB · VERCEL · RENDER · RAILWAY</text>
+  <line x1="852" y1="156" x2="1152" y2="156" stroke="{BORDER_SUBTLE}" stroke-width="1" />
 
-  {_corner_reticles(10, 10, 1180, 300, CYAN, 14)}"""
+  {mini_bars}
+
+  <rect x="852" y="228" width="300" height="32" rx="5" fill="{BG_WELL}" stroke="{BORDER_STRONG}" stroke-width="1" />
+  <text x="866" y="248" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">BENCHMARK</text>
+  <text x="1138" y="248" text-anchor="end" fill="{SIGNAL}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{safe_arcade_host} ↓</text>"""
 
     return _wrap_svg(
         1200,
-        320,
-        f"SkillNest OS Hero Banner — Dheeraj Tolani (@{owner})",
+        300,
+        f"Dheeraj Tolani (@{owner}) — Obsidian Telemetry Profile Banner",
         css,
         defs,
         body,
@@ -278,8 +234,8 @@ def build_hero_banner_svg(
 
 
 def build_stage_card_svg(project: dict, stats: dict | None, owner: str) -> str:
-    """Build a 580x230 Cyber-Arcade Stage card SVG for a featured project."""
-    accent = _safe_hex(project.get("accent"), VIOLET)
+    """Build a 580x216 Obsidian Telemetry project spec card SVG."""
+    accent = _safe_hex(project.get("accent"), SIGNAL)
     stage = _esc(_truncate(project.get("stage", "01"), 6))
     repo = _esc(_truncate(project.get("repo", "repo"), 28))
     title = _esc(_truncate(project.get("title", "Project"), 28))
@@ -287,90 +243,74 @@ def build_stage_card_svg(project: dict, stats: dict | None, owner: str) -> str:
     stack_label = _esc(_truncate(project.get("stackLabel", "FULL STACK"), 28))
     safe_owner = _esc(_truncate(owner, 24))
 
-    # Build sparkline points varied cleanly by stage index
     stage_seed = sum(ord(c) for c in str(project.get("stage", "01"))) % 4
     wave_presets = [
-        [(0, 44), (20, 34), (40, 38), (60, 18), (80, 24), (100, 10), (120, 16)],
-        [(0, 40), (20, 22), (40, 30), (60, 14), (80, 26), (100, 8), (120, 12)],
-        [(0, 46), (20, 36), (40, 20), (60, 24), (80, 12), (100, 18), (120, 9)],
-        [(0, 42), (20, 28), (40, 34), (60, 16), (80, 20), (100, 12), (120, 14)],
+        [(0, 40), (20, 31), (40, 35), (60, 17), (80, 22), (100, 9), (120, 14)],
+        [(0, 36), (20, 20), (40, 28), (60, 13), (80, 24), (100, 8), (120, 11)],
+        [(0, 42), (20, 33), (40, 18), (60, 22), (80, 11), (100, 17), (120, 8)],
+        [(0, 38), (20, 26), (40, 31), (60, 15), (80, 19), (100, 11), (120, 13)],
     ]
     pts = wave_presets[stage_seed]
-    polyline_pts = " ".join(f"{424 + px},{92 + py}" for px, py in pts)
-    area_pts = f"424,148 {polyline_pts} 544,148"
+    polyline_pts = " ".join(f"{424 + px},{86 + py}" for px, py in pts)
+    area_pts = f"424,136 {polyline_pts} 544,136"
     end_x = 424 + pts[-1][0]
-    end_y = 92 + pts[-1][1]
+    end_y = 86 + pts[-1][1]
 
-    # Telemetry badges from live GitHub API or offline fallback
     if stats is not None:
         stars = max(0, _safe_int(stats.get("stargazers_count"), 0))
         lang_raw = stats.get("language")
         pushed_raw = stats.get("pushed_at")
-        badge_1 = f"★ {stars}"
-        badge_2 = _esc(_truncate(lang_raw, 14)) if lang_raw else "REPO"
-        badge_3 = f"SYNC {_esc(str(pushed_raw)[:10])}" if pushed_raw else "LIVE STATS"
+        lang_part = _esc(_truncate(lang_raw, 12)) if lang_raw else "REPO"
+        date_part = _esc(str(pushed_raw)[:10]) if pushed_raw else "SYNCED"
+        meta_pill = f"★ {stars}  ·  {lang_part}  ·  {date_part}"
     else:
-        badge_1 = "★ REPO"
-        badge_2 = "VERIFIED"
-        badge_3 = "SOURCE CODE"
+        meta_pill = "SOURCE  ·  VERIFIED BUILD"
 
-    defs = f"""    <linearGradient id="card-bg-{stage}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{BG_SURFACE}" />
-      <stop offset="100%" stop-color="{BG_PANEL}" />
-    </linearGradient>
-    <linearGradient id="spark-fill-{stage}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.34" />
+    defs = f"""    <linearGradient id="spark-fill-{stage}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.28" />
       <stop offset="100%" stop-color="{accent}" stop-opacity="0.02" />
     </linearGradient>"""
 
-    css = """    @keyframes beaconPulse {
+    css = """    @keyframes tipPulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
-    .beacon { animation: beaconPulse 2s ease-in-out infinite; }"""
+    .tip { animation: tipPulse 2.2s ease-in-out infinite; }"""
 
-    body = f"""  <rect x="2" y="2" width="576" height="226" rx="14" fill="url(#card-bg-{stage})" stroke="{BORDER_GRID}" stroke-width="2" />
-  <rect x="2" y="2" width="576" height="5" rx="3" fill="{accent}" />
+    body = f"""  <rect x="1" y="1" width="578" height="214" rx="8" fill="{BG_SURFACE}" stroke="{BORDER_SUBTLE}" stroke-width="1.4" />
+  <rect x="1" y="14" width="3" height="188" rx="1.5" fill="{accent}" />
 
-  <!-- Top Stage Header -->
-  <rect x="22" y="22" width="102" height="26" rx="6" fill="{BG_CANVAS}" stroke="{accent}" stroke-width="1.3" />
-  <text x="33" y="39" fill="{accent}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1">STAGE {stage}</text>
+  <!-- Top Index + Telemetry Readout Strip -->
+  <text x="24" y="34" fill="{accent}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">{stage}</text>
+  <text x="46" y="34" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="12.5">/  {repo}</text>
 
-  <rect x="282" y="22" width="66" height="24" rx="5" fill="{BG_CANVAS}" stroke="{BORDER_GRID}" stroke-width="1" />
-  <text x="315" y="38" text-anchor="middle" fill="{AMBER}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{badge_1}</text>
+  <rect x="312" y="16" width="246" height="24" rx="4" fill="{BG_WELL}" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  <text x="435" y="32" text-anchor="middle" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="11" font-weight="600">{meta_pill}</text>
 
-  <rect x="356" y="22" width="90" height="24" rx="5" fill="{BG_CANVAS}" stroke="{BORDER_GRID}" stroke-width="1" />
-  <text x="401" y="38" text-anchor="middle" fill="{CYAN}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{badge_2}</text>
+  <!-- Main Title & Concise Descriptor -->
+  <text x="24" y="88" fill="{TEXT_PRIMARY}" font-family="{FONT_SANS}" font-size="32" font-weight="800" letter-spacing="-0.4">{title}</text>
+  <text x="24" y="116" fill="{TEXT_SECONDARY}" font-family="{FONT_SANS}" font-size="14.5" font-weight="500">{subtitle}</text>
+  <text x="24" y="142" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11.5">github.com/{safe_owner}/{repo}</text>
 
-  <rect x="454" y="22" width="104" height="24" rx="5" fill="{BG_CANVAS}" stroke="{BORDER_GRID}" stroke-width="1" />
-  <text x="506" y="38" text-anchor="middle" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">{badge_3}</text>
-
-  <!-- Main Title & Subtitle -->
-  <text x="24" y="96" fill="{TEXT_PRIMARY}" font-family="{FONT_SANS}" font-size="30" font-weight="800" letter-spacing="0.4">{title}</text>
-  <text x="24" y="126" fill="{TEXT_SECONDARY}" font-family="{FONT_SANS}" font-size="13.5" font-weight="500">{subtitle}</text>
-  <text x="24" y="152" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11.5">github.com/{safe_owner}/{repo}</text>
-
-  <!-- Right Sparkline Telemetry Panel -->
-  <rect x="412" y="72" width="146" height="86" rx="8" fill="{BG_CANVAS}" stroke="{BORDER_GRID}" stroke-width="1" />
-  <text x="422" y="88" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">TELEMETRY PULSE</text>
+  <!-- Recessed Sparkline Well -->
+  <rect x="412" y="64" width="146" height="82" rx="6" fill="{BG_WELL}" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  <line x1="420" y1="105" x2="550" y2="105" stroke="{BORDER_SUBTLE}" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="422" y="79" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">ACTIVITY</text>
   <polygon points="{area_pts}" fill="url(#spark-fill-{stage})" />
-  <polyline points="{polyline_pts}" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="beacon" cx="{end_x}" cy="{end_y}" r="4.5" fill="{accent}" />
+  <polyline points="{polyline_pts}" fill="none" stroke="{accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tip" cx="{end_x}" cy="{end_y}" r="3.8" fill="{accent}" />
 
-  <!-- Bottom Strip -->
-  <line x1="22" y1="174" x2="558" y2="174" stroke="{BORDER_GRID}" stroke-width="1" />
-  <rect x="22" y="185" width="218" height="26" rx="6" fill="{BG_CANVAS}" stroke="{accent}" stroke-width="1" opacity="0.95" />
-  <circle class="beacon" cx="36" cy="198" r="3.5" fill="{accent}" />
-  <text x="48" y="202" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{stack_label}</text>
+  <!-- Bottom Action Strip -->
+  <line x1="22" y1="164" x2="558" y2="164" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  <circle cx="30" cy="189" r="3.5" fill="{accent}" />
+  <text x="44" y="193" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">{stack_label}</text>
 
-  <text x="556" y="202" text-anchor="end" fill="{accent}" font-family="{FONT_MONO}" font-size="12" font-weight="700">VIEW REPOSITORY ↗</text>
-
-  {_corner_reticles(10, 10, 560, 210, accent, 10)}"""
+  <text x="556" y="193" text-anchor="end" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="12" font-weight="700">VIEW SOURCE ↗</text>"""
 
     return _wrap_svg(
         580,
-        230,
-        f"Stage {project.get('stage', '01')}: {project.get('title', 'Project')}",
+        216,
+        f"{project.get('stage', '01')} — {project.get('title', 'Project')}",
         css,
         defs,
         body,
@@ -378,34 +318,29 @@ def build_stage_card_svg(project: dict, stats: dict | None, owner: str) -> str:
 
 
 def build_stage_live_svg(project: dict) -> str:
-    """Build a 580x56 clickable live deployment pill SVG for a featured project."""
-    accent = _safe_hex(project.get("accent"), VIOLET)
-    stage = _esc(_truncate(project.get("stage", "01"), 6))
-    host = _esc(_truncate(_extract_host(project.get("liveUrl", "")), 34))
+    """Build a 580x50 clean hardware deployment bar SVG."""
+    accent = _safe_hex(project.get("accent"), SIGNAL)
+    host = _esc(_truncate(_extract_host(project.get("liveUrl", "")), 46))
 
-    defs = f"""    <linearGradient id="live-bg-{stage}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{BG_PANEL}" />
-      <stop offset="100%" stop-color="{BG_SURFACE}" />
-    </linearGradient>"""
-
+    defs = ""
     css = """    @keyframes liveDot {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
-    .live-dot { animation: liveDot 1.8s ease-in-out infinite; }"""
+    .live-dot { animation: liveDot 2.1s ease-in-out infinite; }"""
 
-    body = f"""  <rect x="2" y="2" width="576" height="52" rx="10" fill="url(#live-bg-{stage})" stroke="{BORDER_GRID}" stroke-width="1.8" />
-  <rect x="2" y="2" width="6" height="52" rx="3" fill="{accent}" />
-  <circle class="live-dot" cx="26" cy="28" r="5" fill="{GREEN}" />
-  <text x="42" y="24" fill="{GREEN}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="0.9">LIVE DEPLOYMENT</text>
-  <text x="42" y="40" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="12">{host}</text>
+    body = f"""  <rect x="1" y="1" width="578" height="48" rx="6" fill="{BG_WELL}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
+  <circle class="live-dot" cx="22" cy="25" r="4" fill="{COMMIT_BRIGHT}" />
+  <text x="35" y="29" fill="{COMMIT_BRIGHT}" font-family="{FONT_MONO}" font-size="11" font-weight="700">LIVE</text>
+  <text x="74" y="29" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="12.5">{host}</text>
 
-  <rect x="410" y="11" width="152" height="34" rx="7" fill="{BG_CANVAS}" stroke="{accent}" stroke-width="1.4" />
-  <text x="486" y="32" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="12" font-weight="700">LAUNCH APP ↗</text>"""
+  <rect x="434" y="9" width="132" height="32" rx="5" fill="{BG_ELEVATED}" stroke="{BORDER_STRONG}" stroke-width="1" />
+  <circle cx="450" cy="25" r="3" fill="{accent}" />
+  <text x="506" y="29" text-anchor="middle" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">LAUNCH ↗</text>"""
 
     return _wrap_svg(
         580,
-        56,
+        50,
         f"Live Deployment — {project.get('title', 'Project')}",
         css,
         defs,
@@ -418,7 +353,7 @@ def build_commit_horizon_svg(
     owner: str,
     arcade_url: str = "https://skillnest-arcade.vercel.app",
 ) -> str:
-    """Build the 1200x220 Commit Horizon animated skyline SVG."""
+    """Build the 1200x220 Commit Horizon contribution skyline SVG matching CommitRunnerCanvas."""
     normalized = [max(0, _safe_int(b, 0)) for b in (bars or [])]
     if len(normalized) < 32:
         normalized = [0] * (32 - len(normalized)) + normalized
@@ -432,14 +367,9 @@ def build_commit_horizon_svg(
     safe_owner = _esc(_truncate(owner, 24))
     safe_host = _esc(_truncate(_extract_host(arcade_url), 32))
 
-    defs = f"""    <linearGradient id="horizon-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#090414" />
-      <stop offset="100%" stop-color="#140928" />
-    </linearGradient>
-    <linearGradient id="rail-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{CYAN}" />
-      <stop offset="50%" stop-color="{VIOLET}" />
-      <stop offset="100%" stop-color="{MAGENTA}" />
+    defs = f"""    <linearGradient id="horizon-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{BG_WELL}" />
+      <stop offset="100%" stop-color="#10141c" />
     </linearGradient>"""
 
     css = """    @keyframes runnerGlide {
@@ -455,74 +385,96 @@ def build_commit_horizon_svg(
       0%, 100% { transform: translateY(0px); opacity: 0.92; }
       50% { transform: translateY(-5px); opacity: 1; }
     }
-    @keyframes pillarPulse {
-      0%, 100% { opacity: 0.88; }
-      50% { opacity: 1; }
-    }
     .runner-track { animation: runnerGlide 11s ease-in-out infinite; }
-    .cube { animation: cubeBob 2.1s ease-in-out infinite; }
-    .pillar { animation: pillarPulse 3.2s ease-in-out infinite; }"""
+    .cube { animation: cubeBob 2.2s ease-in-out infinite; }"""
 
+    # Contribution monoliths in authentic GitHub Dark + Commit green accents
     pillar_svgs = []
-    baseline_y = 178
-    max_height = 96
+    baseline_y = 176
+    max_height = 94
     for idx, val in enumerate(normalized):
         px = 42 + idx * 35
         ratio = val / scale_max
-        bar_h = 8 if val == 0 else max(12, int(round(12 + ratio * (max_height - 12))))
+        bar_h = 8 if val == 0 else max(14, int(round(14 + ratio * (max_height - 14))))
         py = baseline_y - bar_h
         if val == 0:
-            col = "#28154d"
-            cap = "#4c2889"
-        elif ratio >= 0.7:
-            col = MAGENTA
-            cap = AMBER
-        elif ratio >= 0.35:
-            col = GREEN
-            cap = CYAN
+            body_col = "#121720"
+            cap_col = "#212834"
+        elif peak > 0 and val == peak:
+            body_col = "#171d27"
+            cap_col = SIGNAL
+        elif ratio >= 0.45:
+            body_col = "#141d24"
+            cap_col = COMMIT_BRIGHT
         else:
-            col = VIOLET
-            cap = CYAN
-        delay = (idx % 6) * 0.25
+            body_col = "#131922"
+            cap_col = COMMIT
+
+        tile_dots = ""
+        if val > 0 and bar_h >= 24:
+            tile_dots = (
+                f'<rect x="{px + 6}" y="{py + 10}" width="5" height="5" fill="{COMMIT_DEEP}" />'
+                f'<rect x="{px + 13}" y="{py + 18}" width="5" height="5" fill="{COMMIT}" opacity="0.55" />'
+            )
+
         pillar_svgs.append(
-            f'<g class="pillar" style="animation-delay: {delay:.2f}s">'
-            f'<rect x="{px}" y="{py}" width="24" height="{bar_h}" rx="3" fill="{col}" opacity="0.78" />'
-            f'<rect x="{px}" y="{py}" width="24" height="3" rx="1" fill="{cap}" />'
+            f'<g>'
+            f'<rect x="{px}" y="{py}" width="24" height="{bar_h}" rx="2" fill="{body_col}" />'
+            f'<rect x="{px}" y="{py}" width="24" height="2.5" fill="{cap_col}" />'
+            f"{tile_dots}"
             f"</g>"
         )
 
     cubes = "".join(
-        f'<g class="cube" transform="translate({cx}, {cy})">'
-        f'<polygon points="0,-8 8,0 0,8 -8,0" fill="{GREEN}" stroke="{CYAN}" stroke-width="1.2" />'
-        f"</g>"
+        f'<g transform="translate({cx}, {cy})"><g class="cube">'
+        f'<polygon points="0,-8 8,0 0,8 -8,0" fill="{COMMIT}" stroke="{COMMIT_BRIGHT}" stroke-width="1.5" />'
+        f'<rect x="-2.5" y="-2.5" width="5" height="5" fill="#d2fedb" />'
+        f"</g></g>"
         for cx, cy in ((265, 118), (580, 106), (895, 120))
     )
 
-    body = f"""  <rect x="2" y="2" width="1196" height="216" rx="14" fill="url(#horizon-bg)" stroke="{BORDER_GRID}" stroke-width="2" />
+    # Subtle merge conflict hazard on the baseline
+    conflict_x = 468
+    conflict_svg = (
+        f'<polygon points="{conflict_x},176 {conflict_x + 7},152 {conflict_x + 12},164 '
+        f'{conflict_x + 17},146 {conflict_x + 23},164 {conflict_x + 28},154 {conflict_x + 34},176" '
+        f'fill="{DANGER}" stroke="#ff7b72" stroke-width="1" />'
+    )
+
+    # Vernier ticks under commit rail
+    ticks = "".join(
+        f'<rect x="{42 + idx * 140}" y="178" width="1.5" height="8" fill="{BORDER_STRONG}" />'
+        f'<text x="{50 + idx * 140}" y="187" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="9.5">{h}</text>'
+        for idx, h in enumerate(["a4f9c", "3e81d", "7b02f", "c94a1", "5d17e", "f06b8", "91d4b", "2a6c0"])
+    )
+
+    body = f"""  <rect x="1" y="1" width="1198" height="218" rx="8" fill="url(#horizon-sky)" stroke="{BORDER_SUBTLE}" stroke-width="1.4" />
 
   <!-- Top Telemetry Header -->
-  <text x="38" y="34" fill="{CYAN}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="1.2">COMMIT HORIZON // CONTRIBUTION SKYLINE</text>
-  <text x="38" y="54" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11.5">@{safe_owner} · WINDOW TOTAL: {total:,} CONTRIBUTIONS · PEAK BAR: {peak}</text>
+  <text x="36" y="34" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" letter-spacing="0.8">COMMIT HORIZON · CONTRIBUTION SKYLINE</text>
+  <text x="36" y="54" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="12">@{safe_owner} · WINDOW TOTAL: {total:,} CONTRIBUTIONS · PEAK BAR: {peak}</text>
 
-  <rect x="936" y="18" width="228" height="34" rx="8" fill="{BG_PANEL}" stroke="{MAGENTA}" stroke-width="1.4" />
-  <text x="1050" y="39" text-anchor="middle" fill="{MAGENTA}" font-family="{FONT_MONO}" font-size="12" font-weight="700">▶ RUN THIS SKYLINE ↗</text>
+  <!-- Primary Signal-Orange CTA Button -->
+  <rect x="938" y="18" width="226" height="34" rx="5" fill="{SIGNAL}" />
+  <text x="1051" y="39" text-anchor="middle" fill="{BG_CANVAS}" font-family="{FONT_MONO}" font-size="12" font-weight="700">▶ PLAY BENCHMARK ↗</text>
 
-  <!-- Subtle Horizon Grid -->
-  <line x1="36" y1="98" x2="1164" y2="98" stroke="{BORDER_GRID}" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" />
-  <line x1="36" y1="138" x2="1164" y2="138" stroke="{BORDER_GRID}" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" />
+  <!-- Hairline Sky Grid -->
+  <line x1="36" y1="98" x2="1164" y2="98" stroke="{BORDER_SUBTLE}" stroke-width="1" stroke-dasharray="4 6" />
+  <line x1="36" y1="138" x2="1164" y2="138" stroke="{BORDER_SUBTLE}" stroke-width="1" stroke-dasharray="4 6" />
 
-  <!-- 32 Contribution Skyline Pillars -->
+  <!-- 32 GitHub Contribution Monoliths -->
   {"".join(pillar_svgs)}
 
-  <!-- Neon Ground Rail -->
-  <rect x="34" y="178" width="1132" height="3" rx="1.5" fill="url(#rail-grad)" />
+  <!-- Commit Timeline Ruler Rail -->
+  <rect x="34" y="176" width="1132" height="2" fill="#d0d7de" />
+  {ticks}
 
-  <!-- Collectible Commit Cubes + Animated Cyber Runner (visible at t=0s) -->
+  <!-- Conflict + Commits + Courier Runner -->
+  {conflict_svg}
   {cubes}
-  {_pixel_runner_group(100, 146, cls="runner-track")}
+  {_obsidian_runner_group(100, 144, cls="runner-track")}
 
-  <text x="38" y="202" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="10.5">60FPS HTML5 ENGINE: DODGE MERGE CONFLICTS · COLLECT GREEN COMMITS · {safe_host}</text>
-  {_corner_reticles(10, 10, 1180, 200, VIOLET, 12)}"""
+  <text x="36" y="205" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5">60FPS CANVAS BENCHMARK · JUMP CONFLICTS · SLIDE FIREWALLS · {safe_host}</text>"""
 
     return _wrap_svg(
         1200,
@@ -538,7 +490,7 @@ def build_arcade_cabinet_svg(
     leaderboard: dict,
     arcade_url: str = "https://skillnest-arcade.vercel.app",
 ) -> str:
-    """Build the 1200x360 Commit Runner Hall of Fame Top-5 Arcade Cabinet SVG."""
+    """Build the 1200x360 Obsidian Telemetry Verified Standings & Runner Preview SVG."""
     entries = list((leaderboard or {}).get("entries", []))[:5]
     updated_raw = str((leaderboard or {}).get("updatedAt", "")).strip()
     updated_date = _esc(updated_raw[:10]) if updated_raw else "LIVE"
@@ -547,42 +499,28 @@ def build_arcade_cabinet_svg(
     if entries:
         top_handle = _esc(_truncate(entries[0].get("handle", "skillnest05"), 22))
         top_score = max(0, _safe_int(entries[0].get("score"), 0))
-        target_text = f"TARGET TO BEAT: @{top_handle} ({top_score:,} PTS)"
+        target_text = f"#1 TARGET: @{top_handle} ({top_score:,} PTS)"
     else:
-        target_text = "OPEN CABINET — SET THE FIRST HIGH SCORE"
+        target_text = "OPEN STANDINGS — CLAIM #01"
 
-    defs = f"""    <linearGradient id="cabinet-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090414" />
-      <stop offset="60%" stop-color="#140928" />
-      <stop offset="100%" stop-color="#0d051d" />
-    </linearGradient>
-    <linearGradient id="play-btn-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{MAGENTA}" />
-      <stop offset="100%" stop-color="{VIOLET}" />
-    </linearGradient>"""
+    defs = ""
 
     css = """    @keyframes ctaPulse {
       0%, 100% { opacity: 0.94; }
       50% { opacity: 1; }
     }
-    @keyframes crtBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
     @keyframes miniHop {
       0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(28px, -16px); }
+      50% { transform: translate(26px, -16px); }
     }
-    .play-cta { animation: ctaPulse 2s ease-in-out infinite; }
-    .crt-led { animation: crtBlink 1.8s ease-in-out infinite; }
+    .play-cta { animation: ctaPulse 2.4s ease-in-out infinite; }
     .mini-runner { animation: miniHop 2.8s ease-in-out infinite; }"""
 
-    rank_colors = [AMBER, CYAN, MAGENTA, VIOLET, VIOLET]
     rows_svg = []
     for idx in range(5):
-        row_y = 84 + idx * 48
-        rank_label = f"#0{idx + 1}"
-        rank_col = rank_colors[idx]
+        row_y = 104 + idx * 44
+        rank_label = f"{idx + 1:02d}"
+        is_leader = idx == 0
 
         if idx < len(entries):
             entry = entries[idx]
@@ -591,127 +529,137 @@ def build_arcade_cabinet_svg(
             combo = max(1, _safe_int(entry.get("maxCombo"), 1))
             is_benchmark = bool(entry.get("isCreatorBenchmark"))
 
-            row_border = AMBER if idx == 0 else BORDER_GRID
-            row_fill = "#190b33" if idx == 0 else BG_PANEL
+            row_bg = "#16110d" if is_leader else BG_WELL
+            row_stroke = SIGNAL if is_leader else BORDER_SUBTLE
+            rank_col = SIGNAL if is_leader else (TEXT_PRIMARY if idx < 3 else TEXT_MUTED)
+            score_col = SIGNAL if is_leader else TEXT_PRIMARY
+
             badge_svg = ""
             if is_benchmark:
                 badge_svg = (
-                    f'<rect x="372" y="{row_y + 9}" width="154" height="22" rx="5" '
-                    f'fill="{BG_CANVAS}" stroke="{MAGENTA}" stroke-width="1.2" />'
-                    f'<text x="449" y="{row_y + 24}" text-anchor="middle" fill="{MAGENTA}" '
-                    f'font-family="{FONT_MONO}" font-size="10" font-weight="700">CREATOR BENCHMARK</text>'
+                    f'<rect x="380" y="{row_y + 8}" width="146" height="20" rx="3" '
+                    f'fill="{BG_ELEVATED}" stroke="{BORDER_STRONG}" stroke-width="1" />'
+                    f'<text x="453" y="{row_y + 22}" text-anchor="middle" fill="{TEXT_SECONDARY}" '
+                    f'font-family="{FONT_MONO}" font-size="9.5" font-weight="600">CREATOR BENCHMARK</text>'
                 )
 
             rows_svg.append(
                 f'<g>'
-                f'<rect x="30" y="{row_y}" width="788" height="40" rx="8" fill="{row_fill}" stroke="{row_border}" stroke-width="1.4" />'
-                f'<rect x="40" y="{row_y + 8}" width="44" height="24" rx="5" fill="{BG_CANVAS}" stroke="{rank_col}" stroke-width="1.2" />'
-                f'<text x="62" y="{row_y + 24}" text-anchor="middle" fill="{rank_col}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{rank_label}</text>'
-                f'<text x="98" y="{row_y + 25}" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="14" font-weight="700">@{handle}</text>'
+                f'<rect x="28" y="{row_y}" width="784" height="36" rx="5" fill="{row_bg}" stroke="{row_stroke}" stroke-width="1" />'
+                f'<text x="48" y="{row_y + 23}" fill="{rank_col}" font-family="{FONT_MONO}" font-size="13" font-weight="700">{rank_label}</text>'
+                f'<text x="92" y="{row_y + 23}" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="14" font-weight="600">@{handle}</text>'
                 f"{badge_svg}"
-                f'<rect x="542" y="{row_y + 9}" width="92" height="22" rx="5" fill="{BG_CANVAS}" stroke="{CYAN}" stroke-width="1" />'
-                f'<text x="588" y="{row_y + 24}" text-anchor="middle" fill="{CYAN}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">x{combo} COMBO</text>'
-                f'<text x="800" y="{row_y + 25}" text-anchor="end" fill="{rank_col if idx == 0 else TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="15" font-weight="800">{score:,} PTS</text>'
+                f'<text x="618" y="{row_y + 23}" text-anchor="end" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="12" font-weight="600">×{combo}</text>'
+                f'<text x="794" y="{row_y + 23}" text-anchor="end" fill="{score_col}" font-family="{FONT_MONO}" font-size="14.5" font-weight="700">{score:,}</text>'
                 f"</g>"
             )
         else:
             rows_svg.append(
                 f'<g>'
-                f'<rect x="30" y="{row_y}" width="788" height="40" rx="8" fill="{BG_CANVAS}" stroke="{BORDER_GRID}" stroke-width="1.2" stroke-dasharray="6 4" />'
-                f'<rect x="40" y="{row_y + 8}" width="44" height="24" rx="5" fill="{BG_PANEL}" stroke="{BORDER_GRID}" stroke-width="1" />'
-                f'<text x="62" y="{row_y + 24}" text-anchor="middle" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{rank_label}</text>'
-                f'<text x="98" y="{row_y + 25}" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text>'
-                f'<text x="800" y="{row_y + 25}" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="13">--- PTS</text>'
+                f'<rect x="28" y="{row_y}" width="784" height="36" rx="5" fill="{BG_CANVAS}" stroke="{BORDER_SUBTLE}" stroke-width="1" stroke-dasharray="5 4" />'
+                f'<text x="48" y="{row_y + 23}" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="13" font-weight="600">{rank_label}</text>'
+                f'<text x="92" y="{row_y + 23}" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="12.5">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text>'
+                f'<text x="794" y="{row_y + 23}" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="13">---</text>'
                 f"</g>"
             )
 
-    body = f"""  <rect x="2" y="2" width="1196" height="356" rx="16" fill="url(#cabinet-bg)" stroke="{MAGENTA}" stroke-width="2" />
+    body = f"""  <rect x="1" y="1" width="1198" height="358" rx="8" fill="{BG_SURFACE}" stroke="{BORDER_SUBTLE}" stroke-width="1.4" />
 
-  <!-- Arcade Marquee Header -->
-  <rect x="20" y="16" width="1160" height="48" rx="10" fill="{BG_PANEL}" stroke="{BORDER_GRID}" stroke-width="1.4" />
-  <circle class="crt-led" cx="42" cy="40" r="5.5" fill="{AMBER}" />
-  <text x="58" y="37" fill="{AMBER}" font-family="{FONT_MONO}" font-size="15" font-weight="800" letter-spacing="1.2">COMMIT RUNNER // HALL OF FAME</text>
-  <text x="58" y="53" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 VERIFIED RUNS · PERSONAL BEST PER HANDLE · SYNCED VIA GITHUB ACTIONS</text>
+  <!-- Top Telemetry Header -->
+  <line x1="1" y1="64" x2="1199" y2="64" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  {_commit_matrix_emblem(28, 20)}
+  <text x="64" y="33" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="0.8">COMMIT RUNNER · VERIFIED STANDINGS</text>
+  <text x="64" y="51" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11">TOP 5 PERSONAL BESTS · SYNCED AUTOMATICALLY VIA GITHUB ACTIONS</text>
 
-  <text x="1162" y="36" text-anchor="end" fill="{CYAN}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{target_text}</text>
-  <text x="1162" y="52" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5">UPDATED: {updated_date}</text>
+  <text x="1168" y="33" text-anchor="end" fill="{SIGNAL}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">{target_text}</text>
+  <text x="1168" y="51" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="11">UPDATED {updated_date}</text>
 
-  <!-- Left: Top-5 Leaderboard Rows -->
+  <!-- Table Column Headings -->
+  <text x="48" y="90" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">RANK</text>
+  <text x="92" y="90" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">HANDLE</text>
+  <text x="618" y="90" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">COMBO</text>
+  <text x="794" y="90" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">SCORE</text>
+
+  <!-- Left Standings Rows -->
   {"".join(rows_svg)}
 
-  <!-- Right: Playable Arcade Console -->
-  <rect x="838" y="84" width="334" height="232" rx="12" fill="{BG_PANEL}" stroke="{VIOLET}" stroke-width="1.6" />
+  <!-- Right Playfield Stage Preview Card -->
+  <rect x="836" y="80" width="336" height="244" rx="6" fill="{BG_WELL}" stroke="{BORDER_SUBTLE}" stroke-width="1.2" />
 
-  <!-- Mini CRT Game Preview -->
-  <rect x="854" y="98" width="302" height="118" rx="8" fill="{BG_CANVAS}" stroke="{CYAN}" stroke-width="1.2" />
-  <text x="868" y="118" fill="{CYAN}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">ARCADE CRT // 60FPS CANVAS</text>
-  <line x1="862" y1="192" x2="1148" y2="192" stroke="{MAGENTA}" stroke-width="2" />
-  <polygon points="1038,192 1048,172 1058,192" fill="{MAGENTA}" />
-  <polygon points="1096,154 1104,162 1096,170 1088,162" fill="{GREEN}" stroke="{CYAN}" stroke-width="1" />
-  {_pixel_runner_group(918, 160, cls="mini-runner")}
-  <text x="868" y="208" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="9.5">DODGE MERGE CONFLICTS · GRAB POWER-UPS</text>
+  <!-- Preview Viewport -->
+  <rect x="852" y="94" width="304" height="122" rx="4" fill="{BG_CANVAS}" stroke="{BORDER_SUBTLE}" stroke-width="1" />
+  <text x="866" y="114" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">60FPS RUNNER · MOBILE &amp; DESKTOP</text>
 
-  <!-- Primary Play CTA Button -->
+  <!-- Overhead Firewall Shutter Mini Cue -->
+  <rect x="1084" y="118" width="44" height="32" rx="3" fill="{BG_SURFACE}" stroke="{AMBER}" stroke-width="1.2" />
+  <rect x="1085" y="119" width="42" height="9" fill="{AMBER}" />
+  <line x1="1090" y1="136" x2="1122" y2="136" stroke="{DANGER}" stroke-width="2" />
+  <text x="1106" y="147" text-anchor="middle" fill="{ICE}" font-family="{FONT_MONO}" font-size="7.5" font-weight="700">▼ SLIDE</text>
+
+  <!-- Floor Rail, Merge Conflict Spike & Commit Node -->
+  <line x1="862" y1="190" x2="1146" y2="190" stroke="#d0d7de" stroke-width="2" />
+  <polygon points="1014,190 1024,168 1034,190" fill="{DANGER}" stroke="#ff7b72" stroke-width="1" />
+  <polygon points="1058,154 1065,161 1058,168 1051,161" fill="{COMMIT}" stroke="{COMMIT_BRIGHT}" stroke-width="1.2" />
+  {_obsidian_runner_group(904, 158, cls="mini-runner")}
+  <text x="866" y="207" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="9.5">JUMP CONFLICTS · SLIDE UNDER FIREWALLS</text>
+
+  <!-- Primary Play CTA -->
   <g class="play-cta">
-    <rect x="854" y="228" width="302" height="46" rx="9" fill="url(#play-btn-grad)" stroke="{TEXT_PRIMARY}" stroke-width="1.2" />
-    <text x="1005" y="256" text-anchor="middle" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="13.5" font-weight="800">▶ PLAY NOW // 60FPS ON VERCEL ↗</text>
+    <rect x="852" y="228" width="304" height="44" rx="5" fill="{SIGNAL}" />
+    <text x="1004" y="255" text-anchor="middle" fill="{BG_CANVAS}" font-family="{FONT_MONO}" font-size="13.5" font-weight="800">▶ PLAY NOW · 60FPS ON VERCEL ↗</text>
   </g>
 
-  <text x="1005" y="294" text-anchor="middle" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="10.5">ZERO LOGIN · SPACE / ↑ JUMP · ↓ SLIDE</text>
-  <text x="1005" y="308" text-anchor="middle" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10">{safe_host}</text>
+  <text x="1004" y="292" text-anchor="middle" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="10.5">DESKTOP: SPACE / ↓ · MOBILE: SPLIT THUMB PADS</text>
+  <text x="1004" y="309" text-anchor="middle" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10">{safe_host}</text>
 
-  <text x="32" y="340" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5">PLAY IN BROWSER → ENTER @GITHUB HANDLE ON GAME OVER → SCORE SYNCS AUTOMATICALLY TO THIS README</text>
-  {_corner_reticles(10, 10, 1180, 340, AMBER, 12)}"""
+  <text x="28" y="342" fill="{TEXT_MUTED}" font-family="{FONT_MONO}" font-size="10.5">RUN IN BROWSER → ENTER @GITHUB HANDLE ON GAME OVER → SCORE SYNCS TO README</text>"""
 
     return _wrap_svg(
         1200,
         360,
-        "Commit Runner Hall of Fame Leaderboard Cabinet",
+        "Commit Runner Verified Standings & Play Cabinet",
         css,
         defs,
         body,
     )
 
 
-def build_footer_pill_svg(kind: str, label: str, sublabel: str, accent: str) -> str:
-    """Build a 384x74 Cyber-Arcade footer navigation pill SVG."""
-    safe_accent = _safe_hex(accent, CYAN)
+def build_footer_pill_svg(
+    kind: str, label: str, sublabel: str, accent: str
+) -> str:
+    """Build a 384x68 Obsidian Telemetry footer link module SVG."""
+    safe_accent = _safe_hex(accent, COMMIT_BRIGHT)
     safe_label = _esc(_truncate(label, 28))
     safe_sub = _esc(_truncate(sublabel, 34))
 
     if kind == "portfolio":
         icon = (
-            f'<circle cx="38" cy="37" r="14" fill="{BG_CANVAS}" stroke="{safe_accent}" stroke-width="1.6" />'
-            f'<ellipse cx="38" cy="37" rx="6" ry="14" fill="none" stroke="{safe_accent}" stroke-width="1.2" />'
-            f'<line x1="24" y1="37" x2="52" y2="37" stroke="{safe_accent}" stroke-width="1.2" />'
+            f'<circle cx="36" cy="34" r="13" fill="{BG_WELL}" stroke="{safe_accent}" stroke-width="1.5" />'
+            f'<ellipse cx="36" cy="34" rx="5.5" ry="13" fill="none" stroke="{safe_accent}" stroke-width="1.1" />'
+            f'<line x1="23" y1="34" x2="49" y2="34" stroke="{safe_accent}" stroke-width="1.1" />'
         )
     elif kind == "linkedin":
         icon = (
-            f'<rect x="24" y="23" width="28" height="28" rx="6" fill="{BG_CANVAS}" stroke="{safe_accent}" stroke-width="1.6" />'
-            f'<text x="38" y="42" text-anchor="middle" fill="{safe_accent}" font-family="{FONT_MONO}" font-size="14" font-weight="800">in</text>'
+            f'<rect x="23" y="21" width="26" height="26" rx="5" fill="{BG_WELL}" stroke="{safe_accent}" stroke-width="1.5" />'
+            f'<text x="36" y="39" text-anchor="middle" fill="{safe_accent}" font-family="{FONT_MONO}" font-size="13" font-weight="700">in</text>'
         )
     else:
         icon = (
-            f'<rect x="23" y="25" width="30" height="24" rx="4" fill="{BG_CANVAS}" stroke="{safe_accent}" stroke-width="1.6" />'
-            f'<polyline points="24,27 38,39 52,27" fill="none" stroke="{safe_accent}" stroke-width="1.6" stroke-linejoin="round" />'
+            f'<rect x="22" y="23" width="28" height="22" rx="4" fill="{BG_WELL}" stroke="{safe_accent}" stroke-width="1.5" />'
+            f'<polyline points="23,25 36,36 49,25" fill="none" stroke="{safe_accent}" stroke-width="1.5" stroke-linejoin="round" />'
         )
 
-    defs = f"""    <linearGradient id="foot-bg-{_esc(kind)}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{BG_SURFACE}" />
-      <stop offset="100%" stop-color="{BG_PANEL}" />
-    </linearGradient>"""
-
+    defs = ""
     css = """    @keyframes footPulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
     .foot-led { animation: footPulse 2.4s ease-in-out infinite; }"""
 
-    body = f"""  <rect x="2" y="2" width="380" height="70" rx="12" fill="url(#foot-bg-{_esc(kind)})" stroke="{BORDER_GRID}" stroke-width="1.8" />
+    body = f"""  <rect x="1" y="1" width="382" height="66" rx="7" fill="{BG_SURFACE}" stroke="{BORDER_SUBTLE}" stroke-width="1.4" />
   {icon}
-  <text x="68" y="31" fill="{safe_accent}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1">{safe_label}</text>
-  <text x="68" y="51" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700">{safe_sub}</text>
-  <circle class="foot-led" cx="358" cy="20" r="3.5" fill="{safe_accent}" />
-  {_corner_reticles(8, 8, 368, 58, safe_accent, 8)}"""
+  <text x="64" y="29" fill="{TEXT_SECONDARY}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1">{safe_label}</text>
+  <text x="64" y="48" fill="{TEXT_PRIMARY}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700">{safe_sub}</text>
+  <circle class="foot-led" cx="360" cy="20" r="3" fill="{safe_accent}" />"""
 
-    return _wrap_svg(384, 74, f"{label} — {sublabel}", css, defs, body)
+    return _wrap_svg(384, 68, f"{label} — {sublabel}", css, defs, body)

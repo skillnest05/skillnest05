@@ -1,15 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Commit Runner Hall of Fame Leaderboard Cabinet">
-  <title>Commit Runner Hall of Fame Leaderboard Cabinet</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Commit Runner Verified Standings &amp; Play Cabinet">
+  <title>Commit Runner Verified Standings &amp; Play Cabinet</title>
   <defs>
-    <linearGradient id="cabinet-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090414" />
-      <stop offset="60%" stop-color="#140928" />
-      <stop offset="100%" stop-color="#0d051d" />
-    </linearGradient>
-    <linearGradient id="play-btn-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ec4899" />
-      <stop offset="100%" stop-color="#a855f7" />
-    </linearGradient>
+
   </defs>
   <style>
 @media (prefers-reduced-motion: reduce) {
@@ -19,53 +11,61 @@
       0%, 100% { opacity: 0.94; }
       50% { opacity: 1; }
     }
-    @keyframes crtBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
     @keyframes miniHop {
       0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(28px, -16px); }
+      50% { transform: translate(26px, -16px); }
     }
-    .play-cta { animation: ctaPulse 2s ease-in-out infinite; }
-    .crt-led { animation: crtBlink 1.8s ease-in-out infinite; }
+    .play-cta { animation: ctaPulse 2.4s ease-in-out infinite; }
     .mini-runner { animation: miniHop 2.8s ease-in-out infinite; }
   </style>
-  <rect x="2" y="2" width="1196" height="356" rx="16" fill="url(#cabinet-bg)" stroke="#ec4899" stroke-width="2" />
+  <rect x="1" y="1" width="1198" height="358" rx="8" fill="#111419" stroke="#21262d" stroke-width="1.4" />
 
-  <!-- Arcade Marquee Header -->
-  <rect x="20" y="16" width="1160" height="48" rx="10" fill="#0e0620" stroke="#2d1759" stroke-width="1.4" />
-  <circle class="crt-led" cx="42" cy="40" r="5.5" fill="#f59e0b" />
-  <text x="58" y="37" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="800" letter-spacing="1.2">COMMIT RUNNER // HALL OF FAME</text>
-  <text x="58" y="53" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">TOP 5 VERIFIED RUNS · PERSONAL BEST PER HANDLE · SYNCED VIA GITHUB ACTIONS</text>
+  <!-- Top Telemetry Header -->
+  <line x1="1" y1="64" x2="1199" y2="64" stroke="#21262d" stroke-width="1" />
+  <g transform="translate(28, 20)"><rect x="0" y="0" width="24" height="24" rx="4" fill="#111419" stroke="#30363d" stroke-width="1" /><rect x="4" y="4" width="7" height="7" rx="1" fill="#2ea043" /><rect x="13" y="4" width="7" height="7" rx="1" fill="#39d353" /><rect x="4" y="13" width="7" height="7" rx="1" fill="#30363d" /><rect x="13" y="13" width="7" height="7" rx="1" fill="#ff5500" /></g>
+  <text x="64" y="33" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" letter-spacing="0.8">COMMIT RUNNER · VERIFIED STANDINGS</text>
+  <text x="64" y="51" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">TOP 5 PERSONAL BESTS · SYNCED AUTOMATICALLY VIA GITHUB ACTIONS</text>
 
-  <text x="1162" y="36" text-anchor="end" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">TARGET TO BEAT: @DheerajTolaniDev (49,916 PTS)</text>
-  <text x="1162" y="52" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">UPDATED: 2026-12-04</text>
+  <text x="1168" y="33" text-anchor="end" fill="#ff5500" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">#1 TARGET: @DheerajTolaniDev (49,916 PTS)</text>
+  <text x="1168" y="51" text-anchor="end" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">UPDATED 2026-12-04</text>
 
-  <!-- Left: Top-5 Leaderboard Rows -->
-  <g><rect x="30" y="84" width="788" height="40" rx="8" fill="#190b33" stroke="#f59e0b" stroke-width="1.4" /><rect x="40" y="92" width="44" height="24" rx="5" fill="#090414" stroke="#f59e0b" stroke-width="1.2" /><text x="62" y="108" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#01</text><text x="98" y="109" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700">@DheerajTolaniDev</text><rect x="542" y="93" width="92" height="22" rx="5" fill="#090414" stroke="#22d3ee" stroke-width="1" /><text x="588" y="108" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">x15 COMBO</text><text x="800" y="109" text-anchor="end" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="800">49,916 PTS</text></g><g><rect x="30" y="132" width="788" height="40" rx="8" fill="#0e0620" stroke="#2d1759" stroke-width="1.4" /><rect x="40" y="140" width="44" height="24" rx="5" fill="#090414" stroke="#22d3ee" stroke-width="1.2" /><text x="62" y="156" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#02</text><text x="98" y="157" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700">@skillnest05</text><rect x="372" y="141" width="154" height="22" rx="5" fill="#090414" stroke="#ec4899" stroke-width="1.2" /><text x="449" y="156" text-anchor="middle" fill="#ec4899" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700">CREATOR BENCHMARK</text><rect x="542" y="141" width="92" height="22" rx="5" fill="#090414" stroke="#22d3ee" stroke-width="1" /><text x="588" y="156" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">x3 COMBO</text><text x="800" y="157" text-anchor="end" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="800">1,500 PTS</text></g><g><rect x="30" y="180" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="188" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#03</text><text x="98" y="205" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="205" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g><g><rect x="30" y="228" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="236" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="252" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#04</text><text x="98" y="253" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="253" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g><g><rect x="30" y="276" width="788" height="40" rx="8" fill="#090414" stroke="#2d1759" stroke-width="1.2" stroke-dasharray="6 4" /><rect x="40" y="284" width="44" height="24" rx="5" fill="#0e0620" stroke="#2d1759" stroke-width="1" /><text x="62" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">#05</text><text x="98" y="301" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="800" y="301" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">--- PTS</text></g>
+  <!-- Table Column Headings -->
+  <text x="48" y="90" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">RANK</text>
+  <text x="92" y="90" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">HANDLE</text>
+  <text x="618" y="90" text-anchor="end" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">COMBO</text>
+  <text x="794" y="90" text-anchor="end" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">SCORE</text>
 
-  <!-- Right: Playable Arcade Console -->
-  <rect x="838" y="84" width="334" height="232" rx="12" fill="#0e0620" stroke="#a855f7" stroke-width="1.6" />
+  <!-- Left Standings Rows -->
+  <g><rect x="28" y="104" width="784" height="36" rx="5" fill="#16110d" stroke="#ff5500" stroke-width="1" /><text x="48" y="127" fill="#ff5500" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">01</text><text x="92" y="127" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600">@DheerajTolaniDev</text><text x="618" y="127" text-anchor="end" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">×15</text><text x="794" y="127" text-anchor="end" fill="#ff5500" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14.5" font-weight="700">49,916</text></g><g><rect x="28" y="148" width="784" height="36" rx="5" fill="#07080a" stroke="#21262d" stroke-width="1" /><text x="48" y="171" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">02</text><text x="92" y="171" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600">@skillnest05</text><rect x="380" y="156" width="146" height="20" rx="3" fill="#171b22" stroke="#30363d" stroke-width="1" /><text x="453" y="170" text-anchor="middle" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">CREATOR BENCHMARK</text><text x="618" y="171" text-anchor="end" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">×3</text><text x="794" y="171" text-anchor="end" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14.5" font-weight="700">1,500</text></g><g><rect x="28" y="192" width="784" height="36" rx="5" fill="#0a0c0f" stroke="#21262d" stroke-width="1" stroke-dasharray="5 4" /><text x="48" y="215" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600">03</text><text x="92" y="215" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="794" y="215" text-anchor="end" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">---</text></g><g><rect x="28" y="236" width="784" height="36" rx="5" fill="#0a0c0f" stroke="#21262d" stroke-width="1" stroke-dasharray="5 4" /><text x="48" y="259" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600">04</text><text x="92" y="259" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="794" y="259" text-anchor="end" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">---</text></g><g><rect x="28" y="280" width="784" height="36" rx="5" fill="#0a0c0f" stroke="#21262d" stroke-width="1" stroke-dasharray="5 4" /><text x="48" y="303" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600">05</text><text x="92" y="303" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5">OPEN CHALLENGER SLOT — CLAIM THIS ↗</text><text x="794" y="303" text-anchor="end" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13">---</text></g>
 
-  <!-- Mini CRT Game Preview -->
-  <rect x="854" y="98" width="302" height="118" rx="8" fill="#090414" stroke="#22d3ee" stroke-width="1.2" />
-  <text x="868" y="118" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">ARCADE CRT // 60FPS CANVAS</text>
-  <line x1="862" y1="192" x2="1148" y2="192" stroke="#ec4899" stroke-width="2" />
-  <polygon points="1038,192 1048,172 1058,192" fill="#ec4899" />
-  <polygon points="1096,154 1104,162 1096,170 1088,162" fill="#10b981" stroke="#22d3ee" stroke-width="1" />
-  <g class="mini-runner" transform="translate(918, 160)"><rect x="-14" y="10" width="12" height="4" rx="1" fill="#ec4899" opacity="0.78" /><rect x="-22" y="15" width="10" height="3" rx="1" fill="#22d3ee" opacity="0.65" /><rect x="2" y="0" width="14" height="11" rx="2" fill="#f59e0b" /><rect x="9" y="3" width="7" height="4" rx="1" fill="#22d3ee" /><rect x="0" y="11" width="16" height="12" rx="2" fill="#ec4899" /><rect x="4" y="13" width="8" height="6" rx="1" fill="#a855f7" /><rect x="2" y="23" width="5" height="7" rx="1" fill="#22d3ee" /><rect x="10" y="23" width="5" height="7" rx="1" fill="#f59e0b" /></g>
-  <text x="868" y="208" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5">DODGE MERGE CONFLICTS · GRAB POWER-UPS</text>
+  <!-- Right Playfield Stage Preview Card -->
+  <rect x="836" y="80" width="336" height="244" rx="6" fill="#07080a" stroke="#21262d" stroke-width="1.2" />
 
-  <!-- Primary Play CTA Button -->
+  <!-- Preview Viewport -->
+  <rect x="852" y="94" width="304" height="122" rx="4" fill="#0a0c0f" stroke="#21262d" stroke-width="1" />
+  <text x="866" y="114" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">60FPS RUNNER · MOBILE &amp; DESKTOP</text>
+
+  <!-- Overhead Firewall Shutter Mini Cue -->
+  <rect x="1084" y="118" width="44" height="32" rx="3" fill="#111419" stroke="#e5a00d" stroke-width="1.2" />
+  <rect x="1085" y="119" width="42" height="9" fill="#e5a00d" />
+  <line x1="1090" y1="136" x2="1122" y2="136" stroke="#f85149" stroke-width="2" />
+  <text x="1106" y="147" text-anchor="middle" fill="#58a6ff" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" font-weight="700">▼ SLIDE</text>
+
+  <!-- Floor Rail, Merge Conflict Spike & Commit Node -->
+  <line x1="862" y1="190" x2="1146" y2="190" stroke="#d0d7de" stroke-width="2" />
+  <polygon points="1014,190 1024,168 1034,190" fill="#f85149" stroke="#ff7b72" stroke-width="1" />
+  <polygon points="1058,154 1065,161 1058,168 1051,161" fill="#2ea043" stroke="#39d353" stroke-width="1.2" />
+  <g transform="translate(904, 158)"><g class="mini-runner"><rect x="-15" y="10" width="11" height="2.5" fill="#ff5500" opacity="0.78" /><rect x="-22" y="15" width="14" height="2" fill="#f0f3f6" opacity="0.38" /><rect x="3" y="0" width="14" height="11" rx="2.5" fill="#f0f3f6" /><rect x="10" y="3" width="7" height="3.5" rx="1" fill="#ff5500" /><rect x="1" y="11.5" width="16" height="12.5" rx="2" fill="#f0f3f6" /><rect x="4.5" y="14" width="9" height="6" rx="1" fill="#ff5500" /><rect x="3" y="24" width="4.5" height="7.5" rx="1" fill="#f0f3f6" /><rect x="10.5" y="24" width="4.5" height="7.5" rx="1" fill="#8b949e" /></g></g>
+  <text x="866" y="207" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5">JUMP CONFLICTS · SLIDE UNDER FIREWALLS</text>
+
+  <!-- Primary Play CTA -->
   <g class="play-cta">
-    <rect x="854" y="228" width="302" height="46" rx="9" fill="url(#play-btn-grad)" stroke="#f8fafc" stroke-width="1.2" />
-    <text x="1005" y="256" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800">▶ PLAY NOW // 60FPS ON VERCEL ↗</text>
+    <rect x="852" y="228" width="304" height="44" rx="5" fill="#ff5500" />
+    <text x="1004" y="255" text-anchor="middle" fill="#0a0c0f" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800">▶ PLAY NOW · 60FPS ON VERCEL ↗</text>
   </g>
 
-  <text x="1005" y="294" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">ZERO LOGIN · SPACE / ↑ JUMP · ↓ SLIDE</text>
-  <text x="1005" y="308" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10">skillnest-arcade.vercel.app</text>
+  <text x="1004" y="292" text-anchor="middle" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">DESKTOP: SPACE / ↓ · MOBILE: SPLIT THUMB PADS</text>
+  <text x="1004" y="309" text-anchor="middle" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10">skillnest-arcade.vercel.app</text>
 
-  <text x="32" y="340" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">PLAY IN BROWSER → ENTER @GITHUB HANDLE ON GAME OVER → SCORE SYNCS AUTOMATICALLY TO THIS README</text>
-  <g stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="square" opacity="0.88"><path d="M 10 22 L 10 10 L 22 10" /><path d="M 1178 10 L 1190 10 L 1190 22" /><path d="M 10 338 L 10 350 L 22 350" /><path d="M 1178 350 L 1190 350 L 1190 338" /></g>
+  <text x="28" y="342" fill="#656d76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">RUN IN BROWSER → ENTER @GITHUB HANDLE ON GAME OVER → SCORE SYNCS TO README</text>
 </svg>

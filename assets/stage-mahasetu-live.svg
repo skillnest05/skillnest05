@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 56" width="580" height="56" role="img" aria-label="Live Deployment — MahaSetu">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 50" width="580" height="50" role="img" aria-label="Live Deployment — MahaSetu">
   <title>Live Deployment — MahaSetu</title>
   <defs>
-    <linearGradient id="live-bg-03" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0e0620" />
-      <stop offset="100%" stop-color="#140928" />
-    </linearGradient>
+
   </defs>
   <style>
 @media (prefers-reduced-motion: reduce) {
@@ -14,14 +11,14 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
-    .live-dot { animation: liveDot 1.8s ease-in-out infinite; }
+    .live-dot { animation: liveDot 2.1s ease-in-out infinite; }
   </style>
-  <rect x="2" y="2" width="576" height="52" rx="10" fill="url(#live-bg-03)" stroke="#2d1759" stroke-width="1.8" />
-  <rect x="2" y="2" width="6" height="52" rx="3" fill="#22d3ee" />
-  <circle class="live-dot" cx="26" cy="28" r="5" fill="#10b981" />
-  <text x="42" y="24" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9">LIVE DEPLOYMENT</text>
-  <text x="42" y="40" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12">mahasetu-bkvu.onrender.com</text>
+  <rect x="1" y="1" width="578" height="48" rx="6" fill="#07080a" stroke="#21262d" stroke-width="1.2" />
+  <circle class="live-dot" cx="22" cy="25" r="4" fill="#39d353" />
+  <text x="35" y="29" fill="#39d353" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">LIVE</text>
+  <text x="74" y="29" fill="#8b949e" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5">mahasetu-bkvu.onrender.com</text>
 
-  <rect x="410" y="11" width="152" height="34" rx="7" fill="#090414" stroke="#22d3ee" stroke-width="1.4" />
-  <text x="486" y="32" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">LAUNCH APP ↗</text>
+  <rect x="434" y="9" width="132" height="32" rx="5" fill="#171b22" stroke="#30363d" stroke-width="1" />
+  <circle cx="450" cy="25" r="3" fill="#ff5500" />
+  <text x="506" y="29" text-anchor="middle" fill="#f0f3f6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700">LAUNCH ↗</text>
 </svg>
