@@ -1,4 +1,4 @@
-"""Obsidian Telemetry SVG builders (pure Python stdlib, GitHub-safe)."""
+"""Profile SVG builders (pure Python stdlib, GitHub-safe)."""
 
 from __future__ import annotations
 
@@ -75,9 +75,9 @@ def _extract_host(url: object) -> str:
     if not raw:
         return ""
     parsed = urllib.parse.urlparse(raw)
-    if parsed.netloc:
+    if parsed.scheme in {"http", "https"} and parsed.netloc:
         return parsed.netloc
-    return raw
+    return ""
 
 
 def _wrap_svg(
@@ -130,7 +130,7 @@ def build_hero_banner_svg(
     project_count: int = 4,
     arcade_url: str = "https://skillnest-arcade.vercel.app",
 ) -> str:
-    """Build the 1200x300 Obsidian Telemetry hero banner SVG."""
+    """Build the 1200x300 profile hero banner SVG."""
     safe_owner = _esc(_truncate(owner, 24))
     safe_arcade_host = _esc(_truncate(_extract_host(arcade_url), 32))
     safe_count = max(0, _safe_int(project_count, 4))
@@ -226,7 +226,7 @@ def build_hero_banner_svg(
     return _wrap_svg(
         1200,
         300,
-        f"Dheeraj Tolani (@{owner}) — Obsidian Telemetry Profile Banner",
+        f"Dheeraj Tolani (@{owner}) — Profile Banner",
         css,
         defs,
         body,
@@ -234,7 +234,7 @@ def build_hero_banner_svg(
 
 
 def build_stage_card_svg(project: dict, stats: dict | None, owner: str) -> str:
-    """Build a 580x216 Obsidian Telemetry project spec card SVG."""
+    """Build a 580x216 project card SVG."""
     accent = _safe_hex(project.get("accent"), SIGNAL)
     stage = _esc(_truncate(project.get("stage", "01"), 6))
     repo = _esc(_truncate(project.get("repo", "repo"), 28))
@@ -490,7 +490,7 @@ def build_arcade_cabinet_svg(
     leaderboard: dict,
     arcade_url: str = "https://skillnest-arcade.vercel.app",
 ) -> str:
-    """Build the 1200x360 Obsidian Telemetry Verified Standings & Runner Preview SVG."""
+    """Build the 1200x360 Commit Runner verified standings and runner preview SVG."""
     entries = list((leaderboard or {}).get("entries", []))[:5]
     updated_raw = str((leaderboard or {}).get("updatedAt", "")).strip()
     updated_date = _esc(updated_raw[:10]) if updated_raw else "LIVE"
@@ -627,7 +627,7 @@ def build_arcade_cabinet_svg(
 def build_footer_pill_svg(
     kind: str, label: str, sublabel: str, accent: str
 ) -> str:
-    """Build a 384x68 Obsidian Telemetry footer link module SVG."""
+    """Build a 384x68 footer link card SVG."""
     safe_accent = _safe_hex(accent, COMMIT_BRIGHT)
     safe_label = _esc(_truncate(label, 28))
     safe_sub = _esc(_truncate(sublabel, 34))

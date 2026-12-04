@@ -1,16 +1,19 @@
-"""Stdlib-only GitHub REST and GraphQL client with clean offline fallback."""
+"""GitHub REST and GraphQL client with offline fallback."""
 
 from __future__ import annotations
 
 import http.client
 import json
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
 
 DEFAULT_TIMEOUT_SECONDS = 8.0
+MAX_RESPONSE_BYTES = 1_048_576
 GITHUB_API_BASE = "https://api.github.com"
 USER_AGENT = "skillnest05-svg-generator"
+_REPO_SEGMENT_RE = re.compile(r"^[a-zA-Z0-9._-]{1,100}$")
 
 _CONTRIBUTION_QUERY = """
 query($login: String!) {
@@ -45,6 +48,8 @@ def _request_json(
     body: bytes | None = None,
     timeout: float = DEFAULT_TIMEOUT_SECONDS,
 ) -> dict | None:
+    if not url.startswith("https://"):
+        return None
     req = urllib.request.Request(
         url,
         data=body,
@@ -53,7 +58,13 @@ def _request_json(
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
+            try:
+                raw_bytes = resp.read(MAX_RESPONSE_BYTES + 1)
+            except TypeError:
+                raw_bytes = resp.read()
+            if len(raw_bytes) > MAX_RESPONSE_BYTES:
+                return None
+            raw = raw_bytes.decode("utf-8")
         payload = json.loads(raw)
     except (
         urllib.error.URLError,
@@ -81,10 +92,14 @@ def _base_headers(token: str | None) -> dict[str, str]:
 
 def fetch_project_stats(owner: str, repo: str, token: str | None) -> dict | None:
     """Fetch public repository metadata via GitHub REST API, returning None on error."""
-    if not owner or not repo:
+    clean_owner = str(owner or "").strip()
+    clean_repo = str(repo or "").strip()
+    if not _REPO_SEGMENT_RE.fullmatch(clean_owner) or not _REPO_SEGMENT_RE.fullmatch(
+        clean_repo
+    ):
         return None
-    safe_owner = urllib.parse.quote(owner.strip(), safe="")
-    safe_repo = urllib.parse.quote(repo.strip(), safe="")
+    safe_owner = urllib.parse.quote(clean_owner, safe="")
+    safe_repo = urllib.parse.quote(clean_repo, safe="")
     url = f"{GITHUB_API_BASE}/repos/{safe_owner}/{safe_repo}"
     payload = _request_json(url, _base_headers(token))
     if not payload:
@@ -105,14 +120,21 @@ def fetch_contribution_bars(
     count: int = 32,
 ) -> list[int] | None:
     """Fetch recent contribution bar counts via GitHub GraphQL API, returning None on error."""
-    if not owner or count <= 0 or not token or not token.strip():
+    clean_owner = str(owner or "").strip()
+    if (
+        not _REPO_SEGMENT_RE.fullmatch(clean_owner)
+        or count <= 0
+        or count > 104
+        or not token
+        or not token.strip()
+    ):
         return None
     headers = _base_headers(token)
     headers["Content-Type"] = "application/json"
     body = json.dumps(
         {
             "query": _CONTRIBUTION_QUERY,
-            "variables": {"login": owner.strip()},
+            "variables": {"login": clean_owner},
         }
     ).encode("utf-8")
     payload = _request_json(f"{GITHUB_API_BASE}/graphql", headers, body=body)

@@ -48,6 +48,9 @@ def test_sync_profile_workflow_contract():
     assert ".github/workflows/sync-profile.yml" in text
 
     assert re.search(r"permissions:\s*\n\s+contents:\s*write", text)
+    assert re.search(r"uses:\s+actions/checkout@[0-9a-f]{40}", text)
+    assert re.search(r"uses:\s+actions/setup-python@[0-9a-f]{40}", text)
+    assert "timeout-minutes:" in text
     assert "concurrency:" in text
     assert "group: leaderboard-sync" in text
     assert "cancel-in-progress: false" in text
@@ -72,6 +75,9 @@ def test_update_leaderboard_workflow_contract_and_injection_safety():
     assert "group: leaderboard-sync" in text
     assert "cancel-in-progress: false" in text
     assert "ref: main" in text
+    assert re.search(r"uses:\s+actions/checkout@[0-9a-f]{40}", text)
+    assert re.search(r"uses:\s+actions/setup-python@[0-9a-f]{40}", text)
+    assert "timeout-minutes:" in text
     assert re.search(r"permissions:\s*\n\s+contents:\s*write", text)
 
     # Extract payload via env: and never interpolate client_payload directly inside run:

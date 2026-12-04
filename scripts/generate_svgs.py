@@ -1,4 +1,4 @@
-"""Orchestrator for Obsidian Telemetry SVG generation and README cache-busting."""
+"""Profile SVG generator and README cache-buster."""
 
 from __future__ import annotations
 
@@ -49,21 +49,34 @@ def _read_json(path: Path) -> dict:
 
 
 def _write_text_utf8(path: Path, content: str) -> None:
+    import tempfile
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write(content)
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(path.parent),
+        prefix=f".{path.stem}-",
+        suffix=".tmp",
+    )
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+        os.replace(tmp_path, path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def _resolve_arcade_url(arcade_url: str | None, projects_data: dict | None) -> str:
-    if arcade_url and arcade_url.strip():
-        return arcade_url.strip()
-    env_url = os.environ.get("ARCADE_URL")
-    if env_url and env_url.strip():
-        return env_url.strip()
-    if projects_data and isinstance(projects_data.get("arcadeUrl"), str):
-        raw = projects_data["arcadeUrl"].strip()
-        if raw:
-            return raw
+    for candidate in (
+        arcade_url,
+        os.environ.get("ARCADE_URL"),
+        projects_data.get("arcadeUrl") if isinstance(projects_data, dict) else None,
+    ):
+        if isinstance(candidate, str) and candidate.strip():
+            stripped = candidate.strip()
+            if stripped.startswith(("https://", "http://localhost")):
+                return stripped
     return DEFAULT_ARCADE_URL
 
 
@@ -212,7 +225,7 @@ def generate_all(
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Generate Obsidian Telemetry SVGs and cache-bust README.md."
+        description="Generate profile SVG cards and cache-bust README.md."
     )
     parser.add_argument(
         "--mode",

@@ -159,3 +159,14 @@ def test_cli_main_accepts_dash_prefixed_handles_via_equals_syntax(tmp_path):
 
     updated = load_leaderboard(board_path)
     assert [e["handle"] for e in updated["entries"]] == ["--help", "-dash", "skillnest05"]
+
+
+def test_rejects_invalid_and_out_of_range_timestamps():
+    board = {"updatedAt": "2026-12-03T00:00:00Z", "entries": []}
+    with pytest.raises(ValueError):
+        apply_score_submission(board, "valid_user", 500, 2, "not-a-date")
+    with pytest.raises(ValueError):
+        apply_score_submission(board, "valid_user", 500, 2, "1999-01-01T00:00:00Z")
+    with pytest.raises(ValueError):
+        apply_score_submission(board, "valid_user", 500, 2, "2026-12-03T00:00:00Z" + " " * 60)
+

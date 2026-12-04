@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import re
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,6 +17,7 @@ MIN_SCORE = 1
 MAX_SCORE = 500_000
 MIN_COMBO = 1
 MAX_COMBO = 50
+_MAX_TIMESTAMP_LEN = 64
 
 
 def validate_and_normalize_handle(raw: str) -> str:
@@ -32,12 +35,14 @@ def validate_and_normalize_handle(raw: str) -> str:
 
 
 def _validate_iso_timestamp(value: str) -> str:
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError("achieved_at must be a non-empty ISO-8601 timestamp string.")
+    if not isinstance(value, str) or not value.strip() or len(value) > _MAX_TIMESTAMP_LEN:
+        raise ValueError("achieved_at must be a valid ISO-8601 timestamp string.")
     try:
-        datetime.fromisoformat(value)
+        parsed = datetime.fromisoformat(value)
     except ValueError as exc:
         raise ValueError(f"Invalid ISO-8601 timestamp: {value!r}") from exc
+    if not (2020 <= parsed.year <= 2100):
+        raise ValueError("Timestamp year is out of valid range.")
     return value
 
 
@@ -49,6 +54,12 @@ def apply_score_submission(
     achieved_at: str,
 ) -> dict:
     """Validate and apply a score submission, keeping personal bests and top 10."""
+    if not isinstance(board, dict):
+        raise ValueError("Leaderboard payload must be a JSON object.")
+    raw_entries = board.get("entries", [])
+    if not isinstance(raw_entries, list):
+        raise ValueError("Leaderboard 'entries' must be a list.")
+
     normalized_handle = validate_and_normalize_handle(handle)
     if isinstance(score, bool) or not isinstance(score, int) or not (MIN_SCORE <= score <= MAX_SCORE):
         raise ValueError(f"Score must be an integer between {MIN_SCORE} and {MAX_SCORE}.")
@@ -60,9 +71,13 @@ def apply_score_submission(
         raise ValueError(f"max_combo must be an integer between {MIN_COMBO} and {MAX_COMBO}.")
     timestamp = _validate_iso_timestamp(achieved_at)
 
-    entries = [copy.deepcopy(entry) for entry in board.get("entries", [])]
+    entries = [copy.deepcopy(entry) for entry in raw_entries if isinstance(entry, dict)]
     match_idx = next(
-        (idx for idx, entry in enumerate(entries) if entry.get("handle", "").lower() == normalized_handle.lower()),
+        (
+            idx
+            for idx, entry in enumerate(entries)
+            if str(entry.get("handle", "")).lower() == normalized_handle.lower()
+        ),
         None,
     )
 
@@ -78,13 +93,12 @@ def apply_score_submission(
     else:
         existing = entries[match_idx]
         if score > int(existing.get("score", 0)):
-            updated_entry = {
+            entries[match_idx] = {
                 "handle": normalized_handle,
                 "score": score,
                 "maxCombo": max_combo,
                 "achievedAt": timestamp,
             }
-            entries[match_idx] = updated_entry
 
     entries.sort(
         key=lambda entry: (
@@ -103,18 +117,34 @@ def apply_score_submission(
 
 def load_leaderboard(path: Path) -> dict:
     """Load the leaderboard JSON payload from disk."""
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Leaderboard file must contain a JSON object.")
+    return data
 
 
 def save_leaderboard(path: Path, data: dict) -> None:
     """Write the leaderboard JSON payload atomically with UTF-8 formatting."""
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    serialized = json.dumps(data, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(target.parent),
+        prefix=f".{target.stem}-",
+        suffix=".tmp",
+    )
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(serialized)
+        os.replace(tmp_path, target)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Update the skillnest05 arcade leaderboard JSON.")
+    parser = argparse.ArgumentParser(description="Update the skillnest05 leaderboard JSON.")
     parser.add_argument("--handle", required=True, help="Player GitHub handle (leading @ optional).")
     parser.add_argument("--score", required=True, type=int, help="Submitted run score (1-500000).")
     parser.add_argument("--max-combo", required=True, type=int, help="Maximum combo achieved (1-50).")

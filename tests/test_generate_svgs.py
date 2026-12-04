@@ -313,3 +313,24 @@ def test_github_client_handles_http_incomplete_read(tmp_path: Path, monkeypatch)
     for svg_path in written:
         ET.fromstring(svg_path.read_text(encoding="utf-8"))
 
+
+def test_github_client_and_svg_url_guards_reject_unsafe_inputs(monkeypatch):
+    from scripts.svg_builders import _extract_host
+
+    assert _extract_host("javascript:alert(1)") == ""
+    assert _extract_host("data:text/html,<script>") == ""
+    assert _extract_host("https://skillnest-arcade.vercel.app/play") == "skillnest-arcade.vercel.app"
+
+    called = False
+
+    def fail_if_called(*args, **kwargs):
+        nonlocal called
+        called = True
+        raise AssertionError("urlopen should not be called for invalid segments")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fail_if_called)
+    assert fetch_project_stats("../bad", "repo", None) is None
+    assert fetch_project_stats("owner", "repo/evil", None) is None
+    assert called is False
+
+
