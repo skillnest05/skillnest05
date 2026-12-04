@@ -48,7 +48,7 @@
 </a>
 
 <a href="https://skillnest-arcade.vercel.app">
-  <img src="./assets/arcade-cabinet.svg?v=1796367029" alt="Commit Runner Hall of Fame — Play Now on Vercel" width="100%" />
+  <img src="./assets/arcade-cabinet.svg?v=1796367175" alt="Commit Runner Hall of Fame — Play Now on Vercel" width="100%" />
 </a>
 
 <table align="center" width="100%" border="0" cellspacing="0" cellpadding="6">
